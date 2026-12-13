@@ -1,0 +1,28 @@
+name: Verify lab
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned environment and tools
+        shell: pwsh
+        run: ./scripts/bootstrap.ps1
+      - name: Static checks
+        run: ./.venv/Scripts/python.exe -m ruff check src app scripts tests
+      - name: Release file and notice checks
+        run: ./.venv/Scripts/python.exe scripts/check_release.py
+      - name: Synthetic demo and schema
+        run: ./.venv/Scripts/python.exe -m wth demo --output reports/runs/ci-demo
+      - name: Tests
+        run: ./.venv/Scripts/python.exe -m pytest -q --junitxml=reports/runs/pytest.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification
+          path: reports/runs/pytest.xml

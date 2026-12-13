@@ -1,0 +1,24 @@
+title: User Account With Machine-Like Name And Users Primary Group
+id: 6203af57-2069-42ad-802f-b718b6f7abf5
+status: experimental
+description: Flags 4720 user-account creation whose SAM name ends in dollar and primary group is Domain Users. Naming alone does not prove masquerading.
+author: SOC Lab contributors (AI-assisted)
+date: 2026-12-13
+references:
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4720
+tags:
+  - attack.persistence
+  - attack.t1136
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+    Provider_Name: Microsoft-Windows-Security-Auditing
+    SamAccountName|endswith: '$'
+    PrimaryGroupId: '513'
+  condition: selection
+falsepositives:
+  - Approved service-account naming conventions or lab account provisioning
+level: medium

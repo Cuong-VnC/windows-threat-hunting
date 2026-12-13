@@ -1,0 +1,74 @@
+{
+  "lock_version": 1,
+  "hayabusa_version": "4.5.2",
+  "dataset_commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+  "sigma_commit": "97a340da810a1dc0a0f937caf462c912a9923528",
+  "assets": [
+    {
+      "name": "chainsaw",
+      "url": "https://github.com/WithSecureOpenSource/chainsaw/releases/download/v2.18.1/chainsaw_x86_64-pc-windows-msvc.zip",
+      "destination": "tools/chainsaw",
+      "strip_root": true,
+      "sha256": "edc23cd06374f3fde5d85e7ac19de7db6514f83a8c2cce2d302e7ae17763853c",
+      "kind": "zip"
+    },
+    {
+      "kind": "zip",
+      "url": "https://github.com/Yamato-Security/hayabusa/releases/download/v4.5.2/hayabusa-4.5.2-win-x64.zip",
+      "sha256": "eeac5b15f40647ad478f1c2d33d41cc671eff61c718cefef1583b872fbdc4c0c",
+      "destination": "tools/hayabusa",
+      "name": "hayabusa"
+    },
+    {
+      "name": "sigma",
+      "url": "https://codeload.github.com/SigmaHQ/sigma/zip/97a340da810a1dc0a0f937caf462c912a9923528",
+      "destination": "tools/sigma",
+      "strip_root": true,
+      "sha256": "36b5765bc9a5199d5977144e7215286f80ccdddbe595e38343c684ad52ae48d2",
+      "kind": "zip"
+    },
+    {
+      "kind": "file",
+      "url": "https://raw.githubusercontent.com/sbousseaden/EVTX-ATTACK-SAMPLES/4ceed2f4706daf601c212a8f91c113dd85349a2c/Defense%20Evasion/DE_1102_security_log_cleared.evtx",
+      "sha256": "a0615707b547a2ac254688fd725c3c590f62440fc9b7947c2843dd40498a39e8",
+      "destination": "data/raw/evtx-attack-samples/DE_1102_security_log_cleared.evtx",
+      "name": "sample-log-cleared"
+    },
+    {
+      "kind": "file",
+      "url": "https://raw.githubusercontent.com/sbousseaden/EVTX-ATTACK-SAMPLES/4ceed2f4706daf601c212a8f91c113dd85349a2c/Execution/temp_scheduled_task_4698_4699.evtx",
+      "sha256": "a7decf0fbabc340e37de7e7c39fddd5398a7106a4f6acded0ea1d2ffa6bf8b70",
+      "destination": "data/raw/evtx-attack-samples/temp_scheduled_task_4698_4699.evtx",
+      "name": "sample-scheduled-task"
+    },
+    {
+      "kind": "file",
+      "url": "https://raw.githubusercontent.com/sbousseaden/EVTX-ATTACK-SAMPLES/4ceed2f4706daf601c212a8f91c113dd85349a2c/Defense%20Evasion/DE_Fake_ComputerAccount_4720.evtx",
+      "sha256": "8b0c2b1998bbd6292fbd23c2fbd954ed2a0db5ae38f39493e718262b215b4da9",
+      "destination": "data/raw/evtx-attack-samples/DE_Fake_ComputerAccount_4720.evtx",
+      "name": "sample-account-created"
+    },
+    {
+      "kind": "file",
+      "url": "https://raw.githubusercontent.com/sbousseaden/EVTX-ATTACK-SAMPLES/4ceed2f4706daf601c212a8f91c113dd85349a2c/LICENSE.GPL",
+      "sha256": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
+      "destination": "data/raw/evtx-attack-samples/LICENSE.GPL",
+      "name": "dataset-license"
+    },
+    {
+      "name": "sample-powershell-minidump",
+      "kind": "file",
+      "url": "https://raw.githubusercontent.com/sbousseaden/EVTX-ATTACK-SAMPLES/4ceed2f4706daf601c212a8f91c113dd85349a2c/Credential%20Access/Powershell_4104_MiniDumpWriteDump_Lsass.evtx",
+      "destination": "data/raw/evtx-attack-samples/Powershell_4104_MiniDumpWriteDump_Lsass.evtx",
+      "sha256": "54ff62eff26af588782e066b7b3b1b952bc83e1b75a84d81f9492e654cb5c319"
+    },
+    {
+      "name": "sample-execution-policy",
+      "kind": "file",
+      "url": "https://raw.githubusercontent.com/sbousseaden/EVTX-ATTACK-SAMPLES/4ceed2f4706daf601c212a8f91c113dd85349a2c/Defense%20Evasion/de_powershell_execpolicy_changed_sysmon_13.evtx",
+      "destination": "data/raw/evtx-attack-samples/de_powershell_execpolicy_changed_sysmon_13.evtx",
+      "sha256": "da5765253da63f39373dd9f8df0ec9f7573acb6059c6b44f7d7b3ca83393f645"
+    }
+  ],
+  "chainsaw_version": "2.18.1"
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "timezone": "UTC",
+  "mode": "offline",
+  "chainsaw": "tools/chainsaw/chainsaw.exe",
+  "mapping": "config/mappings/evtx.yml",
+  "hayabusa": "tools/hayabusa/hayabusa-4.5.2-win-x64.exe",
+  "custom_rules": "rules/mvp",
+  "upstream_sigma": "tools/sigma/rules/windows",
+  "sample": "data/raw/evtx-attack-samples/DE_1102_security_log_cleared.evtx"
+}

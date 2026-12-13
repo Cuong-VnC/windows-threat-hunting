@@ -1,0 +1,226 @@
+[
+  {
+    "Event": {
+      "System": {
+        "Provider_attributes": {
+          "Name": "Microsoft-Windows-Eventlog"
+        },
+        "EventID": 1102,
+        "EventRecordID": 1,
+        "Computer": "LAB-WIN01.example.invalid",
+        "Channel": "Security",
+        "TimeCreated_attributes": {
+          "SystemTime": "2026-01-12T09:00:01.1234567Z"
+        }
+      },
+      "UserData": {
+        "LogFileCleared": {
+          "SubjectUserName": "analyst",
+          "SubjectDomainName": "LAB",
+          "SubjectUserSid": "S-1-5-21-100-200-300-1001",
+          "SubjectLogonId": "0x1234"
+        }
+      }
+    },
+    "lab_metadata": {
+      "synthetic": true,
+      "source": "Original inert demonstration fixture"
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider_attributes": {
+          "Name": "Microsoft-Windows-Security-Auditing"
+        },
+        "EventID": 4698,
+        "EventRecordID": 2,
+        "Computer": "LAB-WIN01.example.invalid",
+        "Channel": "Security",
+        "TimeCreated_attributes": {
+          "SystemTime": "2026-01-12T09:00:02.1234567Z"
+        }
+      },
+      "EventData": {
+        "SubjectUserName": "analyst",
+        "SubjectDomainName": "LAB",
+        "SubjectUserSid": "S-1-5-21-100-200-300-1001",
+        "SubjectLogonId": "0x1234",
+        "TaskName": "\\LAB_Demo_Inventory",
+        "TaskContent": "<Task xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"><Principals><Principal><UserId>S-1-5-18</UserId></Principal></Principals><Settings><Hidden>true</Hidden></Settings><Actions><Exec><Command>cmd.exe</Command><Arguments>tasklist</Arguments></Exec></Actions></Task>"
+      }
+    },
+    "lab_metadata": {
+      "synthetic": true,
+      "source": "Original inert demonstration fixture"
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider_attributes": {
+          "Name": "Microsoft-Windows-Security-Auditing"
+        },
+        "EventID": 4699,
+        "EventRecordID": 3,
+        "Computer": "LAB-WIN01.example.invalid",
+        "Channel": "Security",
+        "TimeCreated_attributes": {
+          "SystemTime": "2026-01-12T09:00:03.1234567Z"
+        }
+      },
+      "EventData": {
+        "SubjectUserName": "analyst",
+        "SubjectDomainName": "LAB",
+        "SubjectUserSid": "S-1-5-21-100-200-300-1001",
+        "SubjectLogonId": "0x1234",
+        "TaskName": "\\LAB_Demo_Inventory",
+        "TaskContent": "<Task xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"><Principals><Principal><UserId>S-1-5-18</UserId></Principal></Principals><Settings><Hidden>true</Hidden></Settings><Actions><Exec><Command>cmd.exe</Command><Arguments>tasklist</Arguments></Exec></Actions></Task>"
+      }
+    },
+    "lab_metadata": {
+      "synthetic": true,
+      "source": "Original inert demonstration fixture"
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider_attributes": {
+          "Name": "Microsoft-Windows-Security-Auditing"
+        },
+        "EventID": 4720,
+        "EventRecordID": 4,
+        "Computer": "LAB-WIN01.example.invalid",
+        "Channel": "Security",
+        "TimeCreated_attributes": {
+          "SystemTime": "2026-01-12T09:00:04.1234567Z"
+        }
+      },
+      "EventData": {
+        "SubjectUserName": "analyst",
+        "SubjectDomainName": "LAB",
+        "SubjectUserSid": "S-1-5-21-100-200-300-1001",
+        "SubjectLogonId": "0x1234",
+        "SamAccountName": "service$",
+        "TargetUserName": "service$",
+        "PrimaryGroupId": "513"
+      }
+    },
+    "lab_metadata": {
+      "synthetic": true,
+      "source": "Original inert demonstration fixture"
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider_attributes": {
+          "Name": "Microsoft-Windows-PowerShell"
+        },
+        "EventID": 4104,
+        "EventRecordID": 5,
+        "Computer": "LAB-WIN01.example.invalid",
+        "Channel": "Microsoft-Windows-PowerShell/Operational",
+        "TimeCreated_attributes": {
+          "SystemTime": "2026-01-12T09:00:05.1234567Z"
+        }
+      },
+      "EventData": {
+        "SubjectUserName": "analyst",
+        "SubjectDomainName": "LAB",
+        "SubjectUserSid": "S-1-5-21-100-200-300-1001",
+        "SubjectLogonId": "0x1234",
+        "ScriptBlockText": "Inert training observation: MiniDumpWriteDump and lsass references. No executable script.",
+        "SourceAddress": "198.51.100.10"
+      }
+    },
+    "lab_metadata": {
+      "synthetic": true,
+      "source": "Original inert demonstration fixture"
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider_attributes": {
+          "Name": "Microsoft-Windows-Sysmon"
+        },
+        "EventID": 13,
+        "EventRecordID": 6,
+        "Computer": "LAB-WIN01.example.invalid",
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "TimeCreated_attributes": {
+          "SystemTime": "2026-01-12T09:00:06.1234567Z"
+        }
+      },
+      "EventData": {
+        "EventType": "SetValue",
+        "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\PowerShell\\1\\ShellIds\\Microsoft.PowerShell\\ExecutionPolicy",
+        "Details": "Unrestricted",
+        "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+      }
+    },
+    "lab_metadata": {
+      "synthetic": true,
+      "source": "Original inert demonstration fixture"
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider_attributes": {
+          "Name": "Microsoft-Windows-Security-Auditing"
+        },
+        "EventID": 4698,
+        "EventRecordID": 7,
+        "Computer": "LAB-WIN01.example.invalid",
+        "Channel": "Security",
+        "TimeCreated_attributes": {
+          "SystemTime": "2026-01-12T09:00:07.1234567Z"
+        }
+      },
+      "EventData": {
+        "SubjectUserName": "analyst",
+        "SubjectDomainName": "LAB",
+        "SubjectUserSid": "S-1-5-21-100-200-300-1001",
+        "SubjectLogonId": "0x1234",
+        "TaskName": "\\LAB_Authorized_Visible",
+        "TaskContent": "<Task xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"><Principals><Principal><UserId>S-1-5-18</UserId></Principal></Principals><Settings><Hidden>false</Hidden></Settings><Actions><Exec><Command>cmd.exe</Command><Arguments>tasklist</Arguments></Exec></Actions></Task>"
+      }
+    },
+    "lab_metadata": {
+      "synthetic": true,
+      "source": "Original inert demonstration fixture"
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider_attributes": {
+          "Name": "Microsoft-Windows-Security-Auditing"
+        },
+        "EventID": 4720,
+        "EventRecordID": 8,
+        "Computer": "LAB-WIN01.example.invalid",
+        "Channel": "Security",
+        "TimeCreated_attributes": {
+          "SystemTime": "2026-01-12T09:00:08.1234567Z"
+        }
+      },
+      "EventData": {
+        "SubjectUserName": "analyst",
+        "SubjectDomainName": "LAB",
+        "SubjectUserSid": "S-1-5-21-100-200-300-1001",
+        "SubjectLogonId": "0x1234",
+        "SamAccountName": "ordinary_user",
+        "TargetUserName": "ordinary_user",
+        "PrimaryGroupId": "513"
+      }
+    },
+    "lab_metadata": {
+      "synthetic": true,
+      "source": "Original inert demonstration fixture"
+    }
+  }
+]

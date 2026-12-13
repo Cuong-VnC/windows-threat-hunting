@@ -1,0 +1,33 @@
+# Local environment and secrets
+.venv/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.coverage
+htmlcov/
+
+# Downloaded third-party tools, rules and original evidence
+tools/*
+!tools/README.md
+.cache/
+data/raw/*
+!data/raw/README.md
+data/processed/*
+!data/processed/README.md
+reports/runs/*
+!reports/runs/README.md
+*.evtx
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.log

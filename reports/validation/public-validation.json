@@ -1,0 +1,145 @@
+{
+  "validated_at": "20261213T125415Z",
+  "cases": [
+    {
+      "case": "case001",
+      "file_name": "DE_1102_security_log_cleared.evtx",
+      "source_sha256": "a0615707b547a2ac254688fd725c3c590f62440fc9b7947c2843dd40498a39e8",
+      "events": 112,
+      "alerts": 1,
+      "event_ids": {
+        "1102": 1,
+        "5156": 1,
+        "4663": 110
+      },
+      "first_utc": "2019-03-19T23:35:07.5242021Z",
+      "last_utc": "2019-03-19T23:35:15.3654773Z",
+      "alert_records": [
+        {
+          "event_id": 1102,
+          "timestamp": "2019-03-19T23:35:07.5242021Z",
+          "evidence_ids": [
+            "ev-49fbeeaf91857c684a98c27a"
+          ],
+          "rule_id": "71ce3d7f-3862-42a2-b2f2-0ff10319b2db"
+        }
+      ],
+      "state": "pass"
+    },
+    {
+      "case": "case002",
+      "file_name": "temp_scheduled_task_4698_4699.evtx",
+      "source_sha256": "a7decf0fbabc340e37de7e7c39fddd5398a7106a4f6acded0ea1d2ffa6bf8b70",
+      "events": 2,
+      "alerts": 1,
+      "event_ids": {
+        "4698": 1,
+        "4699": 1
+      },
+      "first_utc": "2019-03-19T00:02:04.3199452Z",
+      "last_utc": "2019-03-19T00:02:04.3512527Z",
+      "alert_records": [
+        {
+          "event_id": 4698,
+          "timestamp": "2019-03-19T00:02:04.3199452Z",
+          "evidence_ids": [
+            "ev-995eee66bde0009a0b782266"
+          ],
+          "rule_id": "efb7ec52-b5c3-4c2d-8bb4-4b748d413285"
+        }
+      ],
+      "state": "pass"
+    },
+    {
+      "case": "case003",
+      "file_name": "DE_Fake_ComputerAccount_4720.evtx",
+      "source_sha256": "8b0c2b1998bbd6292fbd23c2fbd954ed2a0db5ae38f39493e718262b215b4da9",
+      "events": 2,
+      "alerts": 2,
+      "event_ids": {
+        "4720": 2
+      },
+      "first_utc": "2020-09-16T09:31:19.1332724Z",
+      "last_utc": "2020-09-16T09:32:13.6471559Z",
+      "alert_records": [
+        {
+          "event_id": 4720,
+          "timestamp": "2020-09-16T09:31:19.1332724Z",
+          "evidence_ids": [
+            "ev-05813f67d8b26a53939eba29"
+          ],
+          "rule_id": "6203af57-2069-42ad-802f-b718b6f7abf5"
+        },
+        {
+          "event_id": 4720,
+          "timestamp": "2020-09-16T09:32:13.6471559Z",
+          "evidence_ids": [
+            "ev-3f2fdc1d633d7f9ea066a7ff"
+          ],
+          "rule_id": "6203af57-2069-42ad-802f-b718b6f7abf5"
+        }
+      ],
+      "state": "pass"
+    },
+    {
+      "case": "case004",
+      "file_name": "Powershell_4104_MiniDumpWriteDump_Lsass.evtx",
+      "source_sha256": "54ff62eff26af588782e066b7b3b1b952bc83e1b75a84d81f9492e654cb5c319",
+      "events": 4,
+      "alerts": 1,
+      "event_ids": {
+        "40961": 1,
+        "53504": 1,
+        "40962": 1,
+        "4104": 1
+      },
+      "first_utc": "2020-06-30T14:23:58.3944254Z",
+      "last_utc": "2020-06-30T14:24:08.254605Z",
+      "alert_records": [
+        {
+          "event_id": 4104,
+          "timestamp": "2020-06-30T14:24:08.254605Z",
+          "evidence_ids": [
+            "ev-6fc652febf091adc201610a7"
+          ],
+          "rule_id": "2094883a-4e48-43ad-b5d9-9a867391d59d"
+        }
+      ],
+      "state": "pass"
+    },
+    {
+      "case": "case005",
+      "file_name": "de_powershell_execpolicy_changed_sysmon_13.evtx",
+      "source_sha256": "da5765253da63f39373dd9f8df0ec9f7573acb6059c6b44f7d7b3ca83393f645",
+      "events": 5,
+      "alerts": 1,
+      "event_ids": {
+        "13": 5
+      },
+      "first_utc": "2019-05-24T15:38:21.4858992Z",
+      "last_utc": "2019-05-24T15:38:58.5692224Z",
+      "alert_records": [
+        {
+          "event_id": 13,
+          "timestamp": "2019-05-24T15:38:21.4858992Z",
+          "evidence_ids": [
+            "ev-155e4217a09e93e2baf8e0ed"
+          ],
+          "rule_id": "2ca59da4-c14c-4306-aa74-df7b438cfa37"
+        }
+      ],
+      "state": "pass"
+    }
+  ],
+  "benign_control": {
+    "synthetic": false,
+    "events": 1,
+    "alerts": 0,
+    "last_task_result": 0,
+    "output_exists": true,
+    "task_removed": true,
+    "audit_restored": true,
+    "state": "pass",
+    "identifiers": "Private host/account omitted"
+  }
+}

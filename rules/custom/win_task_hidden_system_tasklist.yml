@@ -1,0 +1,22 @@
+title: Hidden SYSTEM Scheduled Task With Tasklist Command
+id: efb7ec52-b5c3-4c2d-8bb4-4b748d413285
+status: experimental
+description: Flags task creation with hidden SYSTEM configuration and process-listing command text.
+date: 2026-12-12
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_event:
+    EventID: 4698
+    Provider_Name: Microsoft-Windows-Security-Auditing
+  selection_content:
+    TaskContent|contains|all:
+      - '<UserId>S-1-5-18</UserId>'
+      - '<Hidden>true</Hidden>'
+      - '<Command>cmd.exe</Command>'
+      - 'tasklist'
+  condition: selection_event and selection_content
+falsepositives:
+  - Authorized administrative inventory or troubleshooting tasks
+level: medium
