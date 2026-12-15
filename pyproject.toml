@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "windows-threat-hunting"
 version = "0.2.0"
-description = "Evidence-oriented offline Windows investigation lab"
+description = "Offline Windows log investigation lab"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 license = "GPL-3.0-only"

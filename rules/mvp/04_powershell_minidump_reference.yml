@@ -1,8 +1,8 @@
 title: PowerShell Script Block References MiniDump And LSASS
 id: 2094883a-4e48-43ad-b5d9-9a867391d59d
 status: experimental
-description: Flags co-occurring MiniDumpWriteDump and lsass text in one script block. Text presence does not prove successful credential access.
-author: SOC Lab contributors (AI-assisted)
+description: A script block containing MiniDumpWriteDump and lsass references.
+author: SOC Lab contributors
 date: 2026-12-13
 references:
   - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows

@@ -1,24 +1,24 @@
-# Project 1 demonstration — 3 minutes
+# Three-minute demo
 
-[Open the MP4](../demo/project1-walkthrough.mp4). It is a silent, captioned
-**walkthrough assembled from actual UI screenshots**, not a continuous live screen
-recording. Every UI frame uses explicitly synthetic inert data. Eight chapters are
-22.5 seconds each, total 180 seconds, H.264 1280×720. The build script requires FFmpeg
-on PATH and Pillow from the pinned Python environment.
+[Watch the MP4](../demo/project1-walkthrough.mp4). This silent walkthrough uses actual
+UI screenshots with captions and synthetic data. It has eight 22.5-second chapters,
+180 seconds total, encoded as H.264 at 1280×720.
 
-| Time | Demonstration |
+| Time | Topic |
 | --- | --- |
-| 00:00–00:22.5 | Scope, offline use, synthetic-data disclosure |
-| 00:22.5–00:45 | Pinned sources and passive Chainsaw workflow |
-| 00:45–01:07.5 | Five alerts with evidence/rule context |
+| 00:00–00:22.5 | Project and synthetic demo |
+| 00:22.5–00:45 | Pinned inputs and Chainsaw |
+| 00:45–01:07.5 | Alerts and evidence IDs |
 | 01:07.5–01:30 | Event ID filter: two task records, one alert |
-| 01:30–01:52.5 | UTC timeline and the distinction between ordering and causation |
-| 01:52.5–02:15 | Source hash, evidence IDs and raw record inspection |
-| 02:15–02:37.5 | Full-run JSON/CSV export, schema and provenance |
-| 02:37.5–03:00 | Automated verification, benign control and known XML gap |
+| 01:30–01:52.5 | UTC timeline |
+| 01:52.5–02:15 | Source-record inspection |
+| 02:15–02:37.5 | Full-run exports and hashes |
+| 02:37.5–03:00 | Tests, benign control and XML limitation |
 
-To reproduce interactively: bootstrap; `python -m wth demo`; run
-`scripts/dashboard.ps1`; select the synthetic run; inspect the four tabs; filter
-Event ID 4698; clear the filter; download the complete alerts.json; validate it with
-`python -m wth validate <path>`. Actual public-log counts are in reports/validation.
+To try it: bootstrap, run `python -m wth demo`, then `scripts/dashboard.ps1`.
+Select the demo run, inspect the four tabs, filter Event ID 4698, clear the filter
+and export alerts.json. Validate the file with `python -m wth validate <path>`.
+
 Regenerate the video with `.venv\Scripts\python.exe scripts/build_demo_video.py`.
+It requires FFmpeg on PATH and Pillow from the project environment. The screenshots
+were captured on 2026-12-13; later wording changes may differ from those captures.

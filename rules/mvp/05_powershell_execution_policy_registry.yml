@@ -1,8 +1,8 @@
 title: PowerShell Execution Policy Registry Value Set To Permissive Mode
 id: 2ca59da4-c14c-4306-aa74-df7b438cfa37
 status: experimental
-description: Flags Sysmon registry value changes setting a PowerShell shell ExecutionPolicy to Unrestricted or Bypass. Does not establish script execution.
-author: SOC Lab contributors (AI-assisted)
+description: PowerShell ExecutionPolicy registry value set to Unrestricted or Bypass.
+author: SOC Lab contributors
 date: 2026-12-13
 references:
   - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies

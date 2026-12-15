@@ -1,8 +1,8 @@
 title: Security Audit Log Cleared With Recorded Subject
 id: 71ce3d7f-3862-42a2-b2f2-0ff10319b2db
 status: experimental
-description: Flags Security log clearing with a recorded subject SID for evidence-based triage, including service accounts.
-author: SOC Lab contributors (AI-assisted)
+description: Security log clearing with a recorded subject SID.
+author: SOC Lab contributors
 date: 2026-12-13
 references:
   - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102

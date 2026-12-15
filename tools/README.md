@@ -1,5 +1,5 @@
-# Local tools
+# Downloaded tools
 
-Run `scripts/install_tools.py` with the project Python interpreter to install assets
-from `config/assets.lock.json`. Everything here except this README is Git-ignored.
-Do not manually update binaries or rules if you need to preserve the pinned environment.
+Install with `python scripts/install_tools.py` after setting up the project environment.
+Versions and hashes come from `config/assets.lock.json`. Everything except this README
+is Git-ignored. Keep the pinned versions when reproducing the recorded results.

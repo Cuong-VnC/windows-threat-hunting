@@ -1,38 +1,23 @@
-# CASE-001: sửa precondition mapping cho Event 1102
+# Sửa mapping cho Event 1102
 
-Trạng thái: baseline đã kiểm tra 0 detection; lượt chỉnh đầu tiên đã xác minh 1 detection
-nhưng sửa nhầm vị trí. Người học đã khôi phục security-mitigations và sửa đúng block
-security; diff của file đã lưu đã được kiểm tra. Lượt hunt-clean-20261212-205854 đã xác
-minh 1 detection đúng Event 1102 / RecordID 452811; ảnh người học cung cấp thể hiện
-mã thoát 0. Kiểm thử âm tính trên file scheduled-task cũng đã đạt: search 4698 có
-1 kết quả, hunt rule xóa log có 0 detection, JSON [] và mã thoát 0.
-Đây là hai kiểm thử mẫu, chưa đo false-positive rate.
-Xem báo cáo CASE-001.
+Baseline dùng mapping mặc định trả về 0 alert dù file có một Event 1102. Sau khi
+sửa đúng block Security, kết quả là một alert trên Record 452811, exit code 0.
+Mẫu scheduled-task dùng làm đối chứng cho rule này trả về `[]`, exit code 0.
+Ảnh 09–12 và [CASE-001](../reports/case-001-security-log-clearing.md) lưu kết quả.
 
 ## Nguyên nhân
 
-Rule Sigma yêu cầu EventID 1102 và Provider_Name Microsoft-Windows-Eventlog.
-Mapping mặc định thêm điều kiện cho logsource.service security chỉ nhận Provider
-Microsoft-Windows-Security-Auditing. Sự kiện 1102 không thỏa cả hai điều kiện đó.
+Sigma yêu cầu `Provider_Name: Microsoft-Windows-Eventlog`, nhưng precondition
+của mapping cho `logsource.service: security` chỉ nhận Security-Auditing.
+Bản ghi 1102 vì thế bị loại trước khi xét rule.
 
-## 1. Sao chép mapping và giấy phép
+## Thay đổi
 
-Từ thư mục gốc project, trong PowerShell:
+Bản sửa nằm ở `config/sigma-event-logs-case001.yml`. File gốc trong
+`tools/chainsaw/mappings/` được giữ nguyên. Mapping được sửa từ Chainsaw 2.18.1;
+xem [NOTICE](../NOTICE) và `config/chainsaw-LICENCE.txt` để biết nguồn/giấy phép GPL.
 
-```powershell
-Copy-Item -LiteralPath '.\tools\chainsaw\mappings\sigma-event-logs-all.yml' -Destination '.\config\sigma-event-logs-case001.yml'
-Copy-Item -LiteralPath '.\tools\chainsaw\LICENCE' -Destination '.\config\chainsaw-LICENCE.txt'
-notepad.exe '.\config\sigma-event-logs-case001.yml'
-```
-
-Nếu file đích đã tồn tại, mở và kiểm tra nó trước thay vì sao chép đè thay đổi cũ.
-Mapping là bản sửa từ Chainsaw 2.18.1 (GPL-3.0); giữ nguồn, giấy phép và ghi chú thay đổi.
-Nguồn: WithSecureOpenSource/chainsaw, bản phát hành v2.18.1, đường dẫn
-`mappings/sigma-event-logs-all.yml`. Bản gốc vẫn nằm trong tools và không bị chỉnh.
-
-## 2. Chỉ sửa đúng block security
-
-Tìm block này bên trong extensions -> preconditions:
+Trong `extensions -> preconditions`, block Security ban đầu là:
 
 ```yaml
     - for:
@@ -41,10 +26,9 @@ Tìm block này bên trong extensions -> preconditions:
         Provider: Microsoft-Windows-Security-Auditing
 ```
 
-Thay bằng:
+Bản sửa thêm một nhánh Eventlog giới hạn ở 1102:
 
 ```yaml
-    # CASE-001 local change: permit the Eventlog provider for Security Event 1102.
     - for:
         logsource.service: security
       filter:
@@ -53,30 +37,21 @@ Thay bằng:
           int(EventID): 1102
 ```
 
-Giữ đúng thụt lề bằng dấu cách, không dùng tab. Các nhánh có dấu '-' là OR; các điều
-kiện trong một nhánh là AND. Nhánh thứ hai chỉ thêm provider Eventlog cho 1102,
-không mở rộng sang mọi event của provider đó. Giữ các block và field mappings khác.
-Chú ý `security-mitigations` là một nguồn khác, không phải block cần sửa. Nó phải giữ:
+Hai nhánh là OR; điều kiện trong mỗi nhánh là AND. Dùng dấu cách để thụt lề.
+Giữ nguyên block `security-mitigations` vì đó là logsource khác.
 
-```yaml
-    - for:
-        logsource.service: security-mitigations
-      filter:
-        Provider: Microsoft-Windows-Security-Mitigations
-```
-
-Sau khi chỉnh, so sánh với bản gốc:
+So sánh với bản gốc:
 
 ```powershell
 git diff --no-index -- tools/chainsaw/mappings/sigma-event-logs-all.yml config/sigma-event-logs-case001.yml
 ```
 
-Diff chỉ nên đổi filter của đúng block `logsource.service: security` (và comment mô tả).
-Với lệnh diff này, mã thoát 1 nghĩa là hai file có khác biệt, không phải hunt thất bại.
-Không sửa selection trong Sigma chỉ để ép ra detection; đây là lỗi precondition.
-Bản sửa tập trung vào 1102 và chưa chứng minh hỗ trợ nhánh legacy 517 hoặc mọi rule khác.
+Diff gồm thay đổi filter và comment ghi nguồn. Với lệnh này, exit code 1 chỉ báo
+hai file khác nhau. Nhánh legacy 517 chưa được kiểm thử bằng bản sửa này.
 
-## 3. Chạy lại với mapping tùy chỉnh
+## Chạy lại
+
+Từ thư mục gốc repo:
 
 ```powershell
 $evtx = '.\data\raw\evtx-attack-samples\DE_1102_security_log_cleared.evtx'
@@ -89,15 +64,11 @@ $LASTEXITCODE
 Get-Content -LiteralPath "$fixedDir\hunt-fixed.json" -Raw
 ```
 
-Kỳ vọng: exit code 0, 1 rule và 1 detection trên 1 document. Đây là tiêu chí để kiểm
-chứng, chưa phải kết quả đã đạt. Nếu lỗi hoặc vẫn 0, giữ nguyên output và kiểm tra
-cấu hình thực tế trước khi thay đổi tiếp; không bỏ qua lỗi bằng --skip-errors.
+Kiểm tra exit code 0 và đúng một alert với:
 
-## 4. Đối chiếu sau khi chạy
+- EventID 1102, RecordID 452811, host PC01.example.corp.
+- UTC `2019-03-19T23:35:07.5242021Z`.
+- Rule **Security Eventlog Cleared**, UUID `d99b79d2-0a6f-4f46-ad8b-260b6e17f982`.
 
-- Bản ghi nguồn phải là EventID 1102, EventRecordID 452811, host PC01.example.corp.
-- Timestamp phải tương ứng 2019-03-19T23:35:07.5242021Z (công cụ có thể đổi cách hiển thị).
-- Rule upstream: Security Eventlog Cleared, ID d99b79d2-0a6f-4f46-ad8b-260b6e17f982.
-- Giữ baseline và kết quả mới ở hai thư mục riêng. Một detection chứng minh rule khớp
-  dữ liệu này, chưa chứng minh tấn công, độ bao phủ hay tỷ lệ false positive.
-- Sau khi xác nhận, bổ sung kết quả và ảnh người học cung cấp vào báo cáo case.
+Giữ kết quả mới ở thư mục riêng. Nếu có lỗi đọc, xử lý lỗi trước khi kết luận về
+số alert. Một mẫu khớp chưa đủ để kết luận tấn công hoặc đo false-positive rate.

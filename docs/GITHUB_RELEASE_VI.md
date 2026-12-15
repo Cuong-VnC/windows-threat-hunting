@@ -1,26 +1,16 @@
-# Chuẩn bị và đưa Project 1 lên GitHub
+# Đưa Project 1 lên GitHub
 
-Bản local: `windows-threat-hunting`, phiên bản ứng dụng 0.2.0, nhánh `main`.
-Mô tả đề xuất:
+Repo: `windows-threat-hunting`, nhánh `main`, phiên bản ứng dụng `0.2.0`.
+Bản local đã có code, tài liệu, giấy phép và cấu hình CI. Chưa thêm remote hoặc push.
 
-> Offline Windows EVTX investigation with scoped Sigma detections, evidence-linked UTC timelines, SQLite and a Streamlit dashboard.
+Mô tả đề xuất cho mục About:
 
-Topics đề xuất: `soc`, `threat-hunting`, `windows-event-log`, `sigma-rules`,
-`chainsaw`, `digital-forensics`, `streamlit`, `python`, `cybersecurity-portfolio`.
+> Offline Windows EVTX investigation with Sigma rules, UTC timelines, SQLite and Streamlit.
 
-## Nội dung đã chuẩn bị
+Topics: `soc`, `threat-hunting`, `windows-event-log`, `sigma-rules`, `chainsaw`,
+`digital-forensics`, `streamlit`, `python`, `cybersecurity-portfolio`.
 
-- LICENSE GPL-3.0-only cho đóng góp riêng; NOTICE mô tả nguồn và thay đổi.
-- Mapping Chainsaw giữ GPL; trích đoạn Sigma/dataset có nguồn và giấy phép tương ứng.
-- README, báo cáo, 36 ảnh minh chứng và video walkthrough 180 giây.
-- Dữ liệu demo synthetic; không kèm EVTX gốc, log máy cá nhân hoặc inventory.
-- CI Windows kiểm tra Ruff, demo và pytest; quyền Actions chỉ đọc nội dung repo.
-- `.gitignore` loại môi trường, công cụ tải về, cache, log thô và kết quả local.
-- `scripts/check_release.py` kiểm tra đúng tập file Git có thể đưa lên, chỉ báo
-  đường dẫn/dòng có vấn đề, không in giá trị nghi là bí mật. Đây là kiểm tra có
-  phạm vi, không bảo đảm phát hiện mọi dạng bí mật. Ảnh/video đã được xem riêng.
-
-Kiểm tra lại trước khi đẩy:
+## Kiểm tra trước khi push
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/check_release.py --output reports/runs/github-preflight.json
@@ -30,18 +20,21 @@ git status --short
 git log -1 --format=fuller
 ```
 
-Không dùng `git add -f` để vượt qua ignore. Commit phát hành local dùng địa chỉ
-GitHub noreply thay email cá nhân. Tên hiển thị được giữ từ cấu hình Git sẵn có;
-kiểm tra địa chỉ noreply trong GitHub Settings → Emails nếu cần gắn đúng tài khoản.
-Không lưu token hay mật khẩu vào remote URL, file hoặc lệnh trong lịch sử shell.
+`check_release.py` kiểm tra đường dẫn, loại file, một số mẫu token và thông tin local
+trong tập file Git. Kết quả chỉ báo đường dẫn/dòng; ảnh và video cần xem riêng.
+Đây không phải công cụ phát hiện mọi dạng bí mật.
 
-## Bước công khai sau khi chủ repo xem bản local
+Code riêng dùng GPL-3.0-only; NOTICE ghi nguồn, thay đổi và giấy phép bên thứ ba.
+Log thô, công cụ tải về, `.venv`, cache và kết quả chạy được Git-ignore.
+Commit dùng email noreply; đối chiếu với GitHub Settings → Emails nếu cần gắn
+commit với tài khoản. Giữ token/mật khẩu ngoài file, remote URL và lịch sử lệnh.
 
-1. Đăng nhập tài khoản GitHub của anh và tạo repo trống `windows-threat-hunting`.
-   Chọn Public nếu anh muốn dùng làm portfolio. Không khởi tạo thêm README,
-   `.gitignore` hoặc LICENSE vì bộ local đã có đủ.
-2. Dùng URL HTTPS chính xác của repo vừa tạo. Lệnh dưới đây yêu cầu nhập URL;
-   không chứa username/token đoán sẵn:
+## Tạo repo và push
+
+1. Tạo repo trống `windows-threat-hunting` trên tài khoản GitHub muốn dùng.
+   Chọn Public để làm portfolio. Bỏ qua tùy chọn tạo README, LICENSE và `.gitignore`
+   vì các file này đã có trong bản local.
+2. Dán URL HTTPS của repo vừa tạo:
 
 ```powershell
 $projectRemote = Read-Host 'Paste the HTTPS URL of your empty GitHub repository'
@@ -52,14 +45,11 @@ git remote add origin $projectRemote
 git push -u origin main
 ```
 
-Nếu đã có origin, dùng `git remote -v` kiểm tra trước; không tự ghi đè remote.
-3. Mở Actions → Verify lab, chờ kết quả xanh. Mẫu benign thực tế là dữ liệu riêng
-   không đưa lên repo, nên một test tương ứng sẽ skip trên runner; không mô tả
-   đó là 48/48 test có dữ liệu đầy đủ trên GitHub.
-4. Kiểm tra README, sơ đồ, ảnh/video, links và giấy phép GitHub nhận diện. Điền About
-   và topics phía trên. Chỉ thêm badge CI sau khi có repo thật và lần chạy thực tế.
-5. Có thể tạo release `v0.2.0` sau khi CI thành công, dùng nội dung
-   [RELEASE_NOTES.md](RELEASE_NOTES.md). Không đính kèm raw evidence hoặc công cụ tải về.
+Nếu đã có `origin`, kiểm tra bằng `git remote -v` trước khi thay đổi.
 
-Chưa tạo repo, chưa thêm remote và chưa push trong giai đoạn chuẩn bị này.
-Không khẳng định CI GitHub đã chạy khi mới có YAML local.
+3. Mở Actions → Verify lab và kiểm tra kết quả. Capture benign là dữ liệu riêng,
+   nên test tương ứng sẽ skip trên runner. Kết quả 48/48 là của máy local có capture.
+4. Kiểm tra README, ảnh, video, liên kết và giấy phép. Điền About/topics; thêm badge
+   CI sau khi workflow chạy thành công trên repo thật.
+5. Có thể tạo release `v0.2.0` với [release notes](RELEASE_NOTES.md).
+   Chỉ đính kèm source đã kiểm tra; giữ raw evidence và binary tải về ở ngoài.

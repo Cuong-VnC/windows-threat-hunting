@@ -1,57 +1,54 @@
-# Môi trường Project 1
+# Cài đặt Project 1
 
-Phạm vi hiện tại: chỉ chuẩn bị môi trường và cài công cụ. Chưa triển khai rule tự viết,
-dashboard, bộ kiểm thử detection hoặc báo cáo điều tra.
-
-## Các công cụ đã chuẩn bị
-
-| Thành phần | Vị trí | Mục đích khi bắt đầu lab |
-| --- | --- | --- |
-| Python 3.11 | `.venv/Scripts/python.exe` | Viết và chạy code trong môi trường riêng |
-| Chainsaw 2.18.1 | `tools/chainsaw/chainsaw.exe` | Đọc EVTX, tìm kiếm và chạy Sigma |
-| Chainsaw mapping | `tools/chainsaw/mappings/` | Ánh xạ trường log cho Sigma |
-| Hayabusa 4.5.2 | `tools/hayabusa/` | Dựng timeline đối chiếu |
-| SigmaHQ | `tools/sigma/` | Tham khảo rule cộng đồng, giữ riêng với rule tự viết |
-| Streamlit, Pandas | Trong `.venv` | Chuẩn bị cho giao diện và xử lý dữ liệu |
-| PyYAML, jsonschema | Trong `.venv` | Đọc YAML và kiểm tra schema JSON |
-| pytest, Ruff | Trong `.venv` | Kiểm thử và kiểm tra chất lượng code sau này |
-
-`data/raw/evtx-attack-samples/` có ba log công khai: Security log cleared, scheduled task,
-và account creation; kèm giấy phép nguồn. Các file này là đầu vào, chưa phải kết quả lab.
-
-## Kiểm tra môi trường
-
-Trong PowerShell:
+Cần Windows x64, Python 3.11 và Git. Chạy PowerShell từ thư mục gốc repo:
 
 ```powershell
-Set-Location 'D:\Build CV\windows-threat-hunting'
+.\scripts\bootstrap.ps1
 .\.venv\Scripts\python.exe scripts/check_environment.py
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-Không bắt buộc activate `.venv`. Trong VS Code, mở chính thư mục project và chọn
-interpreter `.venv\Scripts\python.exe` nếu chưa được nhận diện tự động.
-Python đang cài qua Microsoft Store: khi chạy qua Codex, sandbox có thể chặn interpreter;
-lúc đó dùng cơ chế cấp quyền của ứng dụng. Đây không phải lỗi thiếu Python trong `.venv`.
+Bootstrap tạo `.venv`, cài thư viện và tải công cụ/dữ liệu theo phiên bản, SHA-256
+trong các file lock. Script không đổi PATH, cài dịch vụ hay bật audit policy.
+Nếu PowerShell chặn script, có thể dùng `-ExecutionPolicy Bypass` cho phiên chạy đó.
 
-## Dựng lại môi trường
+| Thành phần | Vị trí | Công dụng |
+| --- | --- | --- |
+| Python 3.11 | `.venv/Scripts/python.exe` | Chạy ứng dụng và test |
+| Chainsaw 2.18.1 | `tools/chainsaw/` | Đọc EVTX và chạy Sigma |
+| Mapping của project | `config/mappings/` | Ánh xạ trường EVTX/JSON |
+| Hayabusa 4.5.2 | `tools/hayabusa/` | Đối chiếu timeline bằng `dfir-timeline` |
+| SigmaHQ | `tools/sigma/` | Rule tham khảo, tải riêng |
+| Streamlit, Pandas | `.venv` | Dashboard và xử lý dữ liệu |
+| PyYAML, jsonschema | `.venv` | Đọc YAML, kiểm tra JSON |
+| pytest, Ruff | `.venv` | Kiểm thử và kiểm tra code |
+
+Năm file EVTX công khai nằm trong `data/raw/evtx-attack-samples/` sau khi cài.
+Không cần activate `.venv` nếu dùng đường dẫn Python như trên. Trong VS Code,
+chọn interpreter `.venv/Scripts/python.exe`.
+
+## Chạy demo
 
 ```powershell
-.\scripts\bootstrap.ps1
+.\.venv\Scripts\python.exe -m wth demo
+.\scripts\dashboard.ps1
 ```
 
-Script không thay đổi PATH hệ thống, không cài dịch vụ và không bật audit policy/Sysmon.
-Các công cụ nằm trong project. Khi cần ghi log của riêng mình, sẽ chuẩn bị Windows lab
-và cấu hình logging ở bước riêng.
+Mở http://127.0.0.1:8501, chọn run và xem các tab Alerts, UTC timeline, Evidence,
+Export. Demo dùng dữ liệu synthetic; các case thật trong bài được phân tích từ EVTX công khai.
 
-## Chuẩn bị đưa lên GitHub
+## Kiểm thử
 
-Repo chỉ chứa hướng dẫn, cấu hình, script cài đặt và sau này là sản phẩm do mình viết.
-Không add `.venv/`, `tools/`, `data/raw/`, `.cache/`, `.env` hoặc `reports/runs/`.
-Giữ `config/assets.lock.json` và `requirements.lock.txt` để người khác dựng lại môi trường.
-Phần đóng góp riêng dùng GPL-3.0-only; xem LICENSE, NOTICE và docs/LICENSING.md.
-Mapping/dữ liệu/công cụ bên thứ ba giữ điều khoản tương ứng; chưa công khai repo.
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m ruff check src app scripts tests
+```
 
-Lưu ý khi bắt đầu lab: bản Hayabusa này dùng `dfir-timeline`, thay cho ví dụ
-`csv-timeline` trong một số hướng dẫn cũ. Với Chainsaw, cần kiểm tra mapping theo
-provider/channel thực tế; không kết luận an toàn chỉ vì một rule không có kết quả.
+Test mẫu quản trị local sẽ skip nếu máy chưa có capture riêng. Xem
+[hướng dẫn thu mẫu](CASE002_BENIGN_TEST_VI.md) khi cần tái hiện.
+
+## Đưa lên GitHub
+
+Giữ code, tài liệu, dữ liệu synthetic và các file lock. Log thô, công cụ tải về,
+`.venv`, cache, `.env` và kết quả chạy được Git-ignore. Xem
+[hướng dẫn GitHub](GITHUB_RELEASE_VI.md) và [phạm vi giấy phép](LICENSING.md).

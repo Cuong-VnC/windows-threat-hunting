@@ -1,7 +1,6 @@
 # Third-party tools and data
 
-Third-party inputs are downloaded locally and are not original portfolio work.
-Exact assets, URLs and SHA-256 values are recorded in `config/assets.lock.json`.
+Tool and dataset URLs, versions and SHA-256 hashes are in `config/assets.lock.json`.
 
 | Source | Purpose | License reference |
 | --- | --- | --- |
@@ -18,9 +17,8 @@ Downloaded EVTX paths at the pinned dataset commit:
 - `Credential Access/Powershell_4104_MiniDumpWriteDump_Lsass.evtx`
 - `Defense Evasion/de_powershell_execpolicy_changed_sysmon_13.evtx`
 
-For setup, only EVTX logs and licenses are downloaded from this dataset. No attack
-scripts or malware executables are installed. Preserve source attribution and review
-license obligations before redistributing any third-party material or derived datasets.
+The installer downloads EVTX and licenses from this dataset, not attack scripts.
+Raw files stay local; reports and screenshots retain the source attribution.
 Original project contributions use GPL-3.0-only. See [LICENSE](../LICENSE),
 [NOTICE](../NOTICE) and [license scope](LICENSING.md). Upstream GPL and DRL texts
 needed for the included adaptations/excerpts are retained in `licenses/` and
@@ -28,4 +26,4 @@ needed for the included adaptations/excerpts are retained in `licenses/` and
 
 The guided log-clear baseline is Sigma rule `d99b79d2-0a6f-4f46-ad8b-260b6e17f982`,
 **Florian Roth (Nextron Systems)**, under DRL-1.1. Its pinned source link is in NOTICE.
-Historical screenshots/results preserve the provenance of this upstream baseline.
+The earlier screenshots and results use this upstream baseline.

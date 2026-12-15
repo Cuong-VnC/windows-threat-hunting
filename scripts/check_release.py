@@ -1,4 +1,4 @@
-"""Inspect Git-eligible files without uploading data or displaying secret values."""
+"""Check files selected for release."""
 
 import argparse
 import hashlib
@@ -115,7 +115,7 @@ def main():
             {"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
         )
         if relative.suffix.lower() in {".png", ".jpg", ".mp4"}:
-            continue  # Images/video require separate visual review; do not claim OCR coverage.
+            continue  # Review media separately; this check does not scan pixels.
         try:
             text = data.decode("utf-8-sig")
         except UnicodeDecodeError:

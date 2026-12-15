@@ -1,4 +1,4 @@
-"""Local investigation dashboard. Logs are displayed as data, never executed."""
+"""Streamlit viewer for local investigation runs."""
 
 import json
 import uuid
@@ -73,11 +73,9 @@ except Exception as error:
     st.stop()
 
 if manifest["synthetic"]:
-    st.info(
-        "SYNTHETIC DEMO / TEST DATA — fixtures are not real incidents or accuracy measurements."
-    )
+    st.info("SYNTHETIC DATA — demonstration records.")
 else:
-    st.info("SOURCE EVIDENCE — a detection is a lead for review, not a confirmed attack.")
+    st.info("SOURCE EVIDENCE — alerts need analyst review.")
 
 with st.sidebar:
     hosts = st.multiselect("Host", sorted({event["host"] for event in events}))
@@ -136,10 +134,7 @@ alert_tab, timeline_tab, evidence_tab, export_tab = st.tabs(
 with alert_tab:
     st.subheader("Detection leads")
     if not filtered_alerts:
-        st.success(
-            "No alerts match the current filters. "
-            "This does not establish that the source is benign."
-        )
+        st.success("No alerts match these filters.")
     else:
         st.dataframe(
             pd.DataFrame(filtered_alerts)[
@@ -153,7 +148,7 @@ with alert_tab:
             filtered_alerts,
             format_func=lambda a: f"{a['level'].upper()} · {a['rule_title']} · {a['alert_id']}",
         )
-        st.write("ATT&CK tags are investigation context, not proof of technique execution.")
+        st.write("ATT&CK tags describe the rule scope.")
         st.json(
             {
                 key: choice[key]
@@ -162,10 +157,7 @@ with alert_tab:
         )
 with timeline_tab:
     st.subheader("Chronology of available records")
-    st.caption(
-        "All times UTC; ordering does not prove causation. "
-        "Original fractional seconds are retained."
-    )
+    st.caption("UTC timestamps. Original fractional seconds are preserved.")
     if filtered_events:
         frame = pd.DataFrame(filtered_events)
         st.dataframe(
@@ -209,14 +201,14 @@ with evidence_tab:
         task_content = evidence["data"].get("TaskContent")
         if task_content:
             try:
-                st.write("Parsed task definition — configuration does not prove execution.")
+                st.write("Configured task settings")
                 st.json(task_summary(task_content))
             except ValueError as error:
                 st.warning(str(error))
         st.code(json.dumps(evidence["raw"], indent=2, ensure_ascii=False), language="json")
 with export_tab:
-    st.subheader("Reviewable handoff")
-    st.caption("JSON and CSV export the full run. Sidebar filters only affect the on-screen view.")
+    st.subheader("Exports and run details")
+    st.caption("Downloads contain the full run, regardless of filters.")
     st.download_button(
         "Download alerts.json (Project 2)",
         (selected / "alerts.json").read_bytes(),
@@ -249,7 +241,4 @@ with export_tab:
             )
         }
     )
-    st.caption(
-        "All queries and processing stay local. "
-        "Event commands, URLs and script text are never executed."
-    )
+    st.caption("Runs locally. Log content is displayed only.")

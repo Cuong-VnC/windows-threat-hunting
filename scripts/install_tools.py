@@ -1,4 +1,4 @@
-"""Download pinned lab assets, verify SHA-256, and install inside this repository."""
+"""Download and verify pinned lab assets."""
 
 import hashlib
 import json

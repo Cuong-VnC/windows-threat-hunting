@@ -1,28 +1,35 @@
-# Local verification — 2026-12-13
+# Validation results
 
-- pytest: **48 passed**, zero failures/skips on this machine; see `pytest.xml`.
-- Ruff: all checks passed for src/app/scripts/tests. Sigma lint: **5/5** validated.
-- Public original EVTX: **125 records / 6 alerts** across five files.
-- Genuine legitimate task: **1 record / 0 alerts**, result 0, expected output exists,
-  task removed and previous audit state restored. Private identifiers are omitted.
-- Synthetic demonstration: **8 records / 5 alerts**, valid schema, SQLite and evidence links.
-- AppTest loads/filters without exceptions. Browser filtering for 4698 shows two
-  synthetic records and one alert; UTC chart labels and export controls were checked.
-- Hayabusa CASE-002: two events, three rule rows. Record IDs 566836/566840 agree with
-  Chainsaw/Event Viewer. Its ISO rendering truncates the seventh fractional digit.
+Recorded locally on 2026-12-13:
 
-`public-validation.json` records actual source hashes, bounds, counts and evidence
-IDs. `pytest.xml` is the generated JUnit result. Full local manifests/results remain
-under ignored reports/runs. CI is defined but no remote GitHub execution is claimed.
-The public JUnit copy omits only the private machine-hostname attribute; the original
-is retained in ignored run outputs. Test outcomes and durations were not changed.
-`deliverables.json` records verified video duration and SHA-256 values for the final
-MP4 and dashboard screenshots. The restored audit export reports No Auditing,
-matching the recorded original state.
-The private benign-control test skips on another machine unless explicitly collected.
+Rechecked after the 2026-12-15 copy edits: 48 tests, Ruff and all five Sigma lint checks passed.
 
-Controls include missing subject SID, wrong Event ID, ordinary account naming,
-different primary group, missing script terms, unrelated registry key/value and four
-independent task-content mutations. Equivalent whitespace matches; equivalent CDATA
-command text **misses**. A passing test of that known limitation does not establish
-format-independent detection. No population FPR, recall or benchmark was measured.
+| Check | Result |
+| --- | --- |
+| pytest | 48 passed; no failures or skips |
+| Ruff | Passed for src/app/scripts/tests |
+| Sigma lint | 5/5 rules validated |
+| Public EVTX | 125 events, 6 alerts across 5 files |
+| Local inventory task | 1 event, 0 alerts; result 0 and expected output |
+| Synthetic demo | 8 events, 5 alerts; valid schema, SQLite and evidence links |
+| Dashboard | AppTest passed; browser Event ID filter showed 2 records and 1 alert |
+| Hayabusa, Case 2 | 2 source events, 3 rule rows; Record IDs match Chainsaw/Event Viewer |
+
+The inventory task was removed and audit state restored to No Auditing. Its capture
+stays local. Hayabusa's ISO output drops the seventh fractional digit; the source
+XML and Python timeline preserve it.
+
+## Result files
+
+- `public-validation.json`: source hashes, UTC bounds, counts and evidence IDs.
+- `pytest.xml`: generated JUnit report with only the private hostname removed.
+  Test outcomes and durations are unchanged; the original remains local.
+- `deliverables.json`: video duration and media hashes.
+- `github-readiness.md`: release preparation and review scope.
+
+Full run manifests and outputs are Git-ignored. GitHub CI has not run yet. The
+private benign-control test skips on another machine unless its capture is present.
+
+Controls cover missing rule conditions, four task-content mutations and XML layout.
+Equivalent whitespace matches; equivalent CDATA is a known miss. These curated
+checks do not measure population precision, recall or false-positive rate.

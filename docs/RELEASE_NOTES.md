@@ -1,19 +1,16 @@
-# Windows Threat Hunting lab v0.2.0 — release draft
+# v0.2.0 — release draft
 
-First portfolio MVP: five scoped Sigma detections across five Windows-log scenarios,
-with passive Chainsaw analysis, UTC normalization, stable evidence IDs, JSON/CSV/
-SQLite exports and a local Streamlit investigation dashboard.
+Five Windows-log scenarios with Sigma detections, UTC timelines, source-linked
+evidence and JSON/CSV/SQLite exports. Includes a local Streamlit dashboard, English
+case reports, synthetic examples, 36 screenshots and a three-minute walkthrough.
 
-Verification: 125 public-source events produce six scoped alerts; an independently
-collected legitimate inventory task produces zero alerts. Forty-eight local pytest
-checks pass. The actual local results are in reports/validation. The private benign
-capture is excluded, so its test skips on other machines without that capture.
+Local verification: 125 public events produce six alerts; one collected inventory
+task produces no alert. All 48 tests passed. The private capture is excluded, so
+its test skips on machines without it. Results are in reports/validation.
 
-Includes English case reports, original inert synthetic demo data, 36 screenshots,
-and a three-minute captioned screenshot walkthrough. Original contributions are
-GPL-3.0-only; upstream notices/terms remain in LICENSE, NOTICE and licenses/.
+Rules are experimental. The task rule misses an equivalent CDATA form, and the
+sample set does not measure production precision, recall or false-positive rate.
+Alerts require review; live monitoring and containment are outside this release.
 
-Known limits: curated educational samples, no measured production accuracy, exact
-TaskContent XML predicate can miss equivalent CDATA, and no incident intent is
-automatically confirmed. No live monitoring, reputation API or containment is provided.
-CI definition is included; remote execution is pending publication.
+Original contributions use GPL-3.0-only. LICENSE, NOTICE and licenses/ retain the
+applicable terms and upstream credits. GitHub CI is configured but not yet run remotely.

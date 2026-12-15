@@ -1,4 +1,4 @@
-"""Derive the MVP mappings from the preserved, corrected Chainsaw mapping."""
+"""Build EVTX and JSON mappings from the corrected lab mapping."""
 
 from pathlib import Path
 

@@ -1,4 +1,4 @@
-"""Small explicit CLI; event text never becomes a shell command."""
+"""CLI for analysis, demos and export validation."""
 
 import argparse
 import json
@@ -13,7 +13,7 @@ def main() -> int:
     run = commands.add_parser("run", help="Analyze one EVTX or Windows-event JSON file")
     run.add_argument("input", type=Path)
     run.add_argument("--output", type=Path)
-    run.add_argument("--synthetic", action="store_true", help="Mark derived/test input explicitly")
+    run.add_argument("--synthetic", action="store_true", help="Mark input as synthetic test data")
     demo = commands.add_parser("demo", help="Build the labeled synthetic offline demo")
     demo.add_argument("--output", type=Path)
     validate = commands.add_parser("validate", help="Validate a Project 2 alert envelope")

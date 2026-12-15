@@ -1,4 +1,4 @@
-"""Render a captioned walkthrough from genuine UI screenshots, not a live recording."""
+"""Build the captioned walkthrough from saved UI screenshots."""
 
 import shutil
 import subprocess
@@ -58,12 +58,12 @@ CHAPTERS = [
         "artifact hashes; a changed artifact fails integrity checks.",
     ),
     (
-        "07 / Verification and honest limits",
+        "07 / Tests and limits",
         "31-mvp-dashboard-alerts.jpg",
-        "48 automated checks passed locally. A genuine legitimate inventory task yielded "
+        "48 automated checks passed locally. A local inventory task yielded "
         "zero alerts and was cleaned up with audit state restored. "
         "Known limit: equivalent CDATA task XML can be missed. "
-        "No production FPR or recall is claimed.",
+        "Production FPR and recall have not been measured.",
     ),
 ]
 

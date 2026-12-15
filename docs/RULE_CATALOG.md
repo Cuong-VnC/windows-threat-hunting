@@ -1,33 +1,34 @@
-# Five scoped MVP detections
+# Detection rules
 
-Only `rules/mvp/` is counted. The earlier `rules/custom/` teaching exercises are
-preserved for learning history and are not additional detections. These are local,
-AI-assisted implementations of known behaviors, not claims of novel research.
+The five MVP rules are in `rules/mvp/`. Earlier exercises in `rules/custom/` are
+kept as lab notes and do not count as extra detections.
 
-| Case | Predicate | ATT&CK context | Main benign alternatives / gaps |
+| Case | Match conditions | ATT&CK context | Benign explanations and gaps |
 | --- | --- | --- | --- |
-| 001 | Eventlog 1102 with recorded subject SID | T1685.005 | Authorized maintenance; unattributed clears outside this rule's scope |
-| 002 | Security 4698, TaskContent containing SYSTEM SID, hidden=true, cmd.exe, tasklist | T1053.005 | Authorized inventory/response tasks; exact XML text is format-sensitive |
-| 003 | Security 4720, SamAccountName ends in `$`, PrimaryGroupId 513 | T1136 | Naming conventions, lab/service-account provisioning; no local/domain subtechnique asserted |
-| 004 | PowerShell 4104 containing both MiniDumpWriteDump and lsass | T1059.001 | IR/debugging material, quoted code; no execution or dump-success proof |
-| 005 | Sysmon 13 SetValue, PowerShell ExecutionPolicy key, Unrestricted/Bypass | T1112 | Approved policy changes; process-only/session policy changes not covered |
+| 001 | Eventlog 1102 with a subject SID | T1685.005 | Approved maintenance; records without a SID are outside scope |
+| 002 | Security 4698 with SYSTEM SID, Hidden=true, cmd.exe and tasklist in TaskContent | T1053.005 | Authorized inventory tasks; XML formatting can affect matching |
+| 003 | Security 4720 with a `$` name suffix and PrimaryGroupId 513 | T1136 | Approved service-account naming or lab provisioning |
+| 004 | PowerShell 4104 containing MiniDumpWriteDump and lsass | T1059.001 | Debugging, response tools or quoted code; no proof of a successful dump |
+| 005 | Sysmon 13 SetValue of PowerShell ExecutionPolicy to Unrestricted/Bypass | T1112 | Approved policy changes; session-only changes are not covered |
 
-All rules are `experimental`. Event ID, provider and mandatory content/group/key
-conditions are exercised through the actual Chainsaw engine with positive and mutated
-negative fixtures. Public EVTX regression expectations are 1, 1, 2, 1, 1 alerts.
-One genuine visible, limited-user inventory task is an additional legitimate control.
-Its audit coverage, successful run, collected 4698, deletion and audit restoration were
-verified. It produced zero alerts. This is not an estimate of population FPR.
+All rules are experimental. Public EVTX tests produce 1, 1, 2, 1 and 1 alerts.
+Tests also remove required conditions one at a time and check the result with
+Chainsaw. One collected, visible limited-user inventory task produced zero alerts.
+These controls do not estimate a population false-positive rate.
 
-CASE-002 checks include four independent missing-content cases, 4699 with identical
-TaskContent, ordinary unrelated logs and equivalent whitespace layout. An equivalent
-CDATA representation of the command is a **known miss**, covered by an explicit
-limitation test. Namespace prefixes, case/spacing within elements, alternative command
-paths and split script blocks can change coverage. The viewer parses task XML for
-inspection, but the Sigma predicate uses raw TaskContent strings. Semantic matching
-would require a separately validated normalization strategy; do not present this rule
-as format-independent or suitable for unreviewed production deployment.
+## Case 2: XML matching
 
-The original roadmap's T1070.001 reference is historical. The current log-clear rule
-uses [T1685.005](https://attack.mitre.org/techniques/T1685/005/). Technique tags are
-investigation context and do not establish a completed adversary action.
+The rule checks literal TaskContent strings. Four content mutations and a 4699
+record with identical TaskContent do not match. Equivalent whitespace layout matches,
+but a command expressed with CDATA is missed. Prefixes, spacing within elements and
+alternative command paths may also affect coverage.
+
+The viewer parses XML for inspection; it does not normalize it for the Sigma rule.
+A semantic matching implementation would need separate validation.
+
+## ATT&CK tags
+
+Tags describe the behavior under investigation, not a confirmed attack. The log-clear
+rule uses [T1685.005](https://attack.mitre.org/techniques/T1685/005/); the roadmap's
+T1070.001 reference is historical. Case 3 uses T1136 without assuming a local/domain
+account subtechnique. Case 5 covers registry configuration, not confirmed persistence.

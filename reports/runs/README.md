@@ -1,3 +1,3 @@
-# Local run output
+# Run outputs
 
-Reserved for generated hunt outputs. Everything here except this README is ignored by Git.
+Generated hunt results and manifests stay here. Everything except this README is Git-ignored.

@@ -1,7 +1,8 @@
 # Tests
 
-Run `python -m pytest -q`. Tests invoke the actual local Chainsaw engine and check
-five rule positives, negatives, task near misses, public EVTX regressions, evidence
-integrity, schema, SQLite and Streamlit. The genuine local benign test skips if its
-private capture is absent. An explicit CDATA miss test documents a known limitation.
-Installation verification remains in `scripts/check_environment.py`.
+Run `python -m pytest -q` after bootstrap. The suite covers Chainsaw detections,
+negative and near-miss controls, public EVTX, schema/evidence integrity, SQLite and
+Streamlit. The private benign-control test skips if its capture is absent.
+
+The CDATA test reproduces a known miss. It does not claim support for that XML form.
+Use `scripts/check_environment.py` to check the installation separately.

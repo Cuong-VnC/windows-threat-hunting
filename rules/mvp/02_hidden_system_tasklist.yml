@@ -1,8 +1,8 @@
 title: Hidden SYSTEM Scheduled Task With Tasklist Command
 id: efb7ec52-b5c3-4c2d-8bb4-4b748d413285
 status: experimental
-description: Flags a creation-event definition containing hidden SYSTEM configuration and cmd.exe/tasklist text. Does not prove execution.
-author: SOC Lab contributors (AI-assisted)
+description: Task creation with hidden SYSTEM settings and cmd.exe/tasklist text.
+author: SOC Lab contributors
 date: 2026-12-13
 references:
   - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4698

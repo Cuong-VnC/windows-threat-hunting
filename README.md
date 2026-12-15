@@ -1,32 +1,31 @@
 # Windows Threat Hunting & Incident Investigation
 
-An offline Windows EVTX portfolio for a SOC Analyst Intern. **Project 1 MVP is
-implemented and locally verified (2026-12-13):** five scoped Sigma rules, five public
-log scenarios, UTC timelines, evidence-linked JSON/CSV/SQLite exports and Streamlit.
-This is an educational, AI-assisted implementation; alerts require analyst review.
+An offline Windows log investigation lab using Chainsaw, Sigma, Python and Streamlit.
+The MVP covers five scenarios with five detection rules, UTC timelines and
+JSON/CSV/SQLite exports. Designed for a SOC Analyst Intern portfolio.
 
-![Synthetic local demo](screenshots/31-mvp-dashboard-alerts.jpg)
+![Synthetic demo](screenshots/31-mvp-dashboard-alerts.jpg)
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  A[EVTX or Windows-event JSON] --> B[Source hash + Chainsaw dump/hunt]
+  A[EVTX or Windows-event JSON] --> B[Chainsaw dump/hunt]
   R[5 Sigma rules + mappings] --> B
-  B --> C[Python: UTC + stable evidence IDs]
+  B --> C[Python: UTC + evidence IDs]
   C --> D[JSON / CSV / SQLite + manifest]
-  D --> E[Streamlit filter / timeline / evidence]
+  D --> E[Streamlit filters / timeline / evidence]
   E --> F[alerts.json to Project 2]
-  H[Hayabusa] -. supporting cross-check .-> C
+  H[Hayabusa] -. timeline cross-check .-> C
 ```
 
-Windows x64, Python 3.11 and Git are sufficient; no VM, agent, cloud account or API
-key is needed. Chainsaw 2.18.1 is primary and Hayabusa 4.5.2 supports timeline review.
-Python dependencies and third-party URLs/hashes are pinned in the two lock files.
+Requires Windows x64, Python 3.11 and Git. Chainsaw 2.18.1 runs detections;
+Hayabusa 4.5.2 provides a second timeline view. Dependency versions, download URLs
+and asset hashes are pinned in `requirements.lock.txt` and `config/assets.lock.json`.
 
-## Install and demonstrate
+## Quick start
 
-Run PowerShell from the repository root:
+From the repository root in PowerShell:
 
 ```powershell
 .\scripts\bootstrap.ps1
@@ -34,11 +33,12 @@ Run PowerShell from the repository root:
 .\scripts\dashboard.ps1
 ```
 
-Open http://127.0.0.1:8501. Select a run, filter host/account/Event ID/date/severity,
-inspect evidence, then export. Exports contain the **full run**, not only the filtered
-view. The original inert demo has eight **synthetic** events and five alerts.
-Downloads need internet during setup; analysis then works offline. If scripts are
-blocked, use a process-local PowerShell `-ExecutionPolicy Bypass` invocation.
+Open http://127.0.0.1:8501. Select a run, filter the records, inspect evidence and
+export the results. Downloads contain the full run, regardless of the view's filters.
+The demo uses eight synthetic records and produces five alerts. Setup needs internet;
+installed tools then work offline. No VM, API key or cloud account is required.
+
+## Analyze and verify
 
 ```powershell
 .\.venv\Scripts\python.exe -m wth run '.\data\raw\evtx-attack-samples\DE_1102_security_log_cleared.evtx'
@@ -48,48 +48,49 @@ blocked, use a process-local PowerShell `-ExecutionPolicy Bypass` invocation.
 .\.venv\Scripts\python.exe -m ruff check src app scripts tests
 ```
 
-Each run writes to a new `reports/runs/` directory. Existing output directories are
-rejected. JSON input is an array of raw Windows events, not a Chainsaw alert wrapper.
-Use `--synthetic` for altered fixtures. Fixture metadata also marks synthetic data
-automatically. Dashboard uploads are limited to 20 MiB, CLI inputs to 100 MiB.
+Each run creates a directory under `reports/runs/`. JSON input must be an array of
+Windows events. Use `--synthetic` for modified test data; fixture metadata also sets
+this flag automatically. Input limits are 20 MiB in the dashboard and 100 MiB in the CLI.
 
-## Verified coverage
+## Results
 
-| Scenario | Public events | MVP alerts | Report |
+Local verification on 2026-12-13:
+
+| Scenario | Events | Alerts | Report |
 | --- | ---: | ---: | --- |
-| Security log clear | 112 | 1 | [In-depth CASE-001](reports/case-001-security-log-clearing.md) |
+| Security log clear | 112 | 1 | [CASE-001](reports/case-001-security-log-clearing.md) |
 | Hidden SYSTEM tasklist task | 2 | 1 | [CASE-002](reports/case-002-scheduled-task.md) |
-| Machine-like user-account name | 2 | 2 | [CASES 003–005](reports/cases-003-005.md) |
-| PowerShell minidump/LSASS references | 4 | 1 | CASE-004 in the same report |
-| Permissive execution-policy registry write | 5 | 1 | CASE-005 in the same report |
+| Machine-like user-account name | 2 | 2 | [CASE-003](reports/cases-003-005.md#case-003--user-account-with-machine-like-naming) |
+| PowerShell minidump/LSASS references | 4 | 1 | [CASE-004](reports/cases-003-005.md#case-004--powershell-script-block-references) |
+| Permissive execution-policy registry write | 5 | 1 | [CASE-005](reports/cases-003-005.md#case-005--permissive-powershell-execution-policy-registry-value) |
 
-Total: **125 public records / 6 alerts**. A separate genuinely collected legitimate
-task produced **1 record / 0 alerts**; task deletion and audit restoration were checked.
-**48 automated checks passed locally**, including actual Chainsaw controls, evidence
-integrity, schema, SQLite and Streamlit. Ruff passed; all five Sigma rules linted.
-See [verification](reports/validation/README.md) and [rule limits](docs/RULE_CATALOG.md).
-This is not a population precision/recall/FPR measurement. The CASE-002 raw XML
-predicate has a documented CDATA-equivalent miss. CASE-001 intent is unresolved;
-CASE-005 is a registry configuration scenario, not demonstrated persistence.
+The five public files contain **125 events and produce 6 alerts**. A separate,
+locally collected inventory task produced **1 event and 0 alerts**; its task was
+removed and audit state restored. All **48 local tests**, Ruff and five Sigma lint
+checks passed. See [test results](reports/validation/README.md).
 
-## Deliverables
+## Limits
 
-- [Completion checklist](docs/PROJECT1_PROGRESS.md), [alert contract](docs/ALERT_CONTRACT.md).
-- [GitHub preparation and publishing guide](docs/GITHUB_RELEASE_VI.md), [release draft](docs/RELEASE_NOTES.md).
-- [Three-minute walkthrough](demo/project1-walkthrough.mp4), [demo script](docs/DEMO.md).
-- [Screenshot evidence index](screenshots/README.md).
-- `src/wth/`: CLI, normalization, IOC leads and evidence exports; `app/`: viewer.
-- `rules/mvp/`: five counted rules. Earlier `rules/custom/` exercises are learning history.
-- `scripts/build_demo.py` regenerates inert examples; `build_mappings.py` regenerates mappings.
-- `.github/workflows/verify.yml`: Windows CI definition, prepared but not remotely run.
+Rules are experimental and alerts need analyst review. The sample set does not
+measure production precision, recall or false-positive rate. Case 2's literal XML
+matching misses an equivalent CDATA form. Case 1's intent remains unresolved;
+Case 5 shows a registry setting change, not confirmed persistence.
 
-Raw logs, private inventory, binaries and run outputs are Git-ignored. Committed
-examples/UI demonstrations are synthetic. See [third-party attribution](docs/THIRD_PARTY.md).
-Original project contributions use **GPL-3.0-only**; derived mappings and other
-third-party material retain their applicable terms. See [LICENSE](LICENSE),
-[NOTICE](NOTICE) and [license scope](docs/LICENSING.md).
-The repository is prepared locally; no repository has been published.
+The app runs on loopback for one trusted analyst. It displays log content without
+executing event commands or script blocks. Live monitoring and containment are
+outside this project. See the [rule catalog](docs/RULE_CATALOG.md).
 
-The app assumes one trusted analyst and binds only to loopback. Event commands,
-URLs and script blocks are never executed. No production monitoring or containment
-is implemented. Projects 2/3 and the ten-rule stretch goal are outside this MVP.
+## Project files
+
+- `src/wth/`: CLI, normalization, IOC extraction and exports; `app/`: dashboard.
+- `rules/mvp/`: five detections; `rules/custom/`: earlier practice rules.
+- [Reports](reports/README.md), [screenshots](screenshots/README.md),
+  [three-minute demo](demo/project1-walkthrough.mp4) and [demo guide](docs/DEMO.md).
+- [Alert schema](docs/ALERT_CONTRACT.md), [MVP checklist](docs/PROJECT1_PROGRESS.md)
+  and [GitHub guide](docs/GITHUB_RELEASE_VI.md).
+
+Raw evidence, downloaded tools and run outputs stay local. Committed JSON examples
+use synthetic data. CI is configured but has not run on GitHub; no repo has been published.
+
+Original contributions use **GPL-3.0-only**. See [LICENSE](LICENSE), [NOTICE](NOTICE)
+and [third-party credits](docs/THIRD_PARTY.md) for scope and upstream terms.

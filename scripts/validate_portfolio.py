@@ -1,4 +1,4 @@
-"""Reproduce public cases and the locally collected legitimate control."""
+"""Run the public cases and local inventory control."""
 
 from collections import Counter
 from datetime import UTC, datetime

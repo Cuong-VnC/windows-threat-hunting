@@ -87,7 +87,7 @@ def test_iocs_are_leads_not_network_requests():
     assert {x["type"] for x in iocs} == {"ipv4", "url", "domain", "sha256"}
     assert next(x for x in iocs if x["type"] == "ipv4")["scope"] == "non_public"
     assert not extract_iocs({"Image": "C:\\Windows\\cmd.exe"})
-    extract_iocs({"text": "https://[broken"})  # malformed lead must not abort investigation
+    extract_iocs({"text": "https://[broken"})  # Malformed URLs should not stop extraction.
 
 
 def test_csv_does_not_activate_formula_prefixes(tmp_path):

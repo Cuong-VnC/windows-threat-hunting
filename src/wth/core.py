@@ -1,4 +1,4 @@
-"""Normalize evidence and adapt Chainsaw output without executing event content."""
+"""Normalize Windows events and export Chainsaw results."""
 
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ def stable_id(prefix: str, *parts) -> str:
 
 
 def utc_timestamp(value: str) -> str:
-    """Normalize offset while retaining the source's sub-microsecond decimal digits."""
+    """Convert to UTC without losing fractional digits."""
     if not isinstance(value, str):
         raise ValueError("Event timestamp must be an explicit ISO-8601 string")
     match = re.fullmatch(r"(\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d)(\.\d{1,9})?(Z|[+-]\d\d:\d\d)", value)
@@ -116,7 +116,7 @@ def normalize_event(raw: dict, source: dict) -> dict:
 
 
 def task_summary(content: str) -> dict:
-    """Read known task fields; reject declarations; never register or run a task."""
+    """Read selected fields from a task definition."""
     if not content:
         return {}
     if len(content) > 2_000_000 or re.search(r"<!\s*(DOCTYPE|ENTITY)", content, re.I):
@@ -139,7 +139,7 @@ def task_summary(content: str) -> dict:
 
 
 def extract_iocs(data: dict) -> list[dict]:
-    """Extract leads only. No DNS, URL visits, file downloads or TI requests."""
+    """Extract IOC candidates without network calls."""
     text = json.dumps(data, ensure_ascii=False)
     found = {}
     for match in re.findall(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])", text):

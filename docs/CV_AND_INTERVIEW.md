@@ -1,17 +1,21 @@
-# Portfolio wording and interview preparation
+# CV and interview notes
 
-Suggested factual CV bullet, after reviewing and reproducing the project yourself:
+Suggested CV bullet:
 
-> Built an offline Windows EVTX investigation workflow using Python, Chainsaw, five
-> scoped Sigma rules and Streamlit; analyzed 125 public-log records across five
-> scenarios, implemented evidence-linked UTC timelines and JSON/CSV/SQLite exports,
-> and validated the workflow with 48 automated checks and a legitimate-task control.
+> Built a Python/Streamlit workflow for Windows EVTX investigation with five Sigma
+> rules, UTC timelines and JSON/CSV/SQLite exports. Analyzed 125 public-log records
+> across five scenarios and validated the workflow with 48 tests and a local
+> administrative-task control.
 
-Disclose AI assistance accurately. Do not imply professional incident-response
-experience, novel research, confirmed attacks or production accuracy from this lab.
+Be ready to reproduce a case and explain how the code and rules work.
 
-Practice explaining 1102 versus malicious intent; the different 4663 session and
-DHCPv6-like 5156; why 4698/4699 separation is not runtime; provider mapping and BOM
-failures; exact XML predicate limitations; hashes/evidence linkage; missing user
-context; registry configuration versus persistence; and why one benign task cannot
-estimate FPR. Be ready to reproduce a case and explain the code without assistance.
+Questions to practice:
+
+- What does 1102 confirm, and what remains unknown about intent?
+- Why don't the 4663 session and DHCPv6-like 5156 establish a causal chain?
+- Why is the 4698/4699 interval different from task runtime?
+- How did the provider mapping and UTF-8 BOM affect results?
+- Which equivalent XML form does the task rule miss?
+- How do hashes and evidence IDs link alerts to records?
+- Why can't one benign task estimate false-positive rate?
+- How does a registry configuration change differ from persistence?

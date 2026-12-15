@@ -107,7 +107,7 @@ def test_task_equivalent_compact_layout(tmp_path, raw_events):
 
 
 def test_literal_xml_limitation_is_documented_and_reproduced(tmp_path, raw_events):
-    """Equivalent CDATA text is a known coverage gap, not evidence of robustness."""
+    """Reproduce the literal matcher's CDATA limitation."""
     text = raw_events[1]["Event"]["EventData"]["TaskContent"]
     alternative = text.replace(
         "<Command>cmd.exe</Command>", "<Command><![CDATA[cmd.exe]]></Command>"
@@ -180,7 +180,7 @@ def test_collected_real_benign_control(tmp_path):
     captures = sorted((ROOT / "data/raw").glob("benign-task-*/capture.json"))
     captures = [path for path in captures if read_json(path).get("status") == "captured"]
     if not captures:
-        pytest.skip("Private, genuinely collected benign control not available on this machine")
+        pytest.skip("Local inventory capture is not available on this machine")
     capture = captures[-1]
     metadata = read_json(capture)
     assert (

@@ -1,4 +1,4 @@
-"""Create original, inert, explicitly synthetic examples. No event text is executed."""
+"""Generate synthetic Windows events for the demo."""
 
 import json
 from pathlib import Path

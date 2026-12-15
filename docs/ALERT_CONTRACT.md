@@ -1,36 +1,36 @@
-# Alert handoff, schema 1.0
+# Alert format, version 1.0
 
-Project 2 consumes the complete `alerts.json` envelope; it does not need to parse
-Chainsaw's internal result format. Validate against
-[`config/schemas/alerts.schema.json`](../config/schemas/alerts.schema.json).
+Project 2 reads `alerts.json`. Validate it against
+[alerts.schema.json](../config/schemas/alerts.schema.json).
 
-The envelope contains `schema_version`, `run_id`, `generated_at`, `sources` and `alerts`.
-Each source has a stable source ID, original filename, SHA-256 and `synthetic` flag.
-Each alert has a stable ID, Sigma UUID/title/status/severity, UTC timestamp, host,
-account (nullable), numeric Event ID, evidence IDs, ATT&CK technique tags, IOC leads,
-`disposition: needs_review` and `synthetic`. No incident is automatically confirmed.
-Empty alert arrays are valid only after a successfully processed, non-empty source.
+| Field | Contents |
+| --- | --- |
+| `schema_version` | `1.0` |
+| `run_id`, `generated_at` | Analysis run ID and generation time |
+| `sources` | Source ID, filename, SHA-256 and synthetic flag |
+| `alerts` | Rule ID/title/status/severity, UTC time, host, nullable user, Event ID, evidence IDs, ATT&CK tags, IOC leads and synthetic flag |
 
-Evidence IDs bind source hash, host, channel, Record ID and the original parsed
-record. Alert IDs bind a rule UUID to its evidence. The same original input produces
-the same evidence IDs; modified fixtures deliberately produce different IDs. Run IDs
-and generation times identify executions, not event times. All original fractional
-second digits are retained up to nine places; missing timezone/host/record metadata
-is rejected rather than silently invented. Missing user context remains null.
+Alerts start with `disposition: needs_review`. An empty alert array is valid after
+successful processing of a non-empty input.
 
-The companion `events.json` retains parsed raw records and locators. `evidence.sqlite`
-stores events, alerts and foreign-key evidence relationships. `manifest.json` records
-tool/version/hash, commands and exit codes, source/rule/mapping hashes and output
-hashes. The viewer verifies those hashes before loading. These hashes detect ordinary
-artifact changes; they are not signatures and do not protect against an adversary who
-can rewrite both files and manifest.
+## Evidence and time
 
-IOC extraction is offline string extraction: IP addresses with address scope,
-URLs/domains and hash-like strings. These are investigation leads, not reputation
-verdicts. XML namespace URLs can appear and must be treated as context, not C2.
-The application never visits URLs or executes commands/script blocks from events.
+An evidence ID combines the source hash, host, channel, Record ID and parsed record.
+An alert ID combines its rule UUID and evidence ID. Identical input yields identical
+IDs; changing a fixture changes its IDs. Run generation time is separate from event time.
 
-Exports contain the **full selected run**; sidebar filters affect the view only.
-CSV values beginning with formula characters are escaped for spreadsheet review.
-The dashboard binds only to loopback and is intended for one trusted analyst.
-There is no authentication, multi-user tenancy or remote production deployment.
+UTC timestamps retain up to nine fractional digits. Required time, host and record
+metadata must be present. A missing account remains null.
+
+`events.json` includes the parsed source records. `evidence.sqlite` links alerts to
+events through foreign keys. `manifest.json` records commands, exit codes, tool
+version and source/rule/mapping/output hashes. The viewer checks output hashes before
+loading. These checks detect file changes; they are not signed authenticity proofs.
+
+## IOC leads and exports
+
+IP addresses, URLs, domains and hash-like strings are extracted locally. No reputation
+service is queried. Namespace URLs in XML may appear as leads and need review.
+
+Downloads include the full selected run. CSV cells with formula prefixes are escaped.
+The dashboard runs on loopback for a single trusted user and has no authentication.

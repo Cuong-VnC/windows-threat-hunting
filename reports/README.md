@@ -1,15 +1,9 @@
 # Investigation reports
 
-The first public-sample case has a reviewed initial triage assessment. Malicious intent
-and authorization remain unresolved; no confirmed attack attribution has been produced.
+- [CASE-001](case-001-security-log-clearing.md): log clear, UTC timeline and mapping fix.
+- [CASE-002](case-002-scheduled-task.md): task registration/deletion and a legitimate control.
+- [CASES 003–005](cases-003-005.md): account creation, PowerShell text and registry changes.
+- [Validation](validation/README.md): tests, source hashes and release checks.
 
-- `01-event-1102-reading-notes.md`: observations, screenshot references and limitations.
-- `case-002-scheduled-task-reading-notes.md`: CASE-002 initial 4698 inspection; action,
-  deletion-event correlation and execution verification remain pending.
-- `case-001-security-log-clearing.md`: case report with the assessment reviewed with
-  the learner, evidence register, abbreviated timeline, limitations and follow-ups.
-- `case-001-security-log-clearing-worksheet.md`: verified abbreviated timeline, evidence
-  register and assessment-writing exercise for the learner to complete.
-
-Review evidence, attribution and sensitive fields before publishing reports. Drafts
-and learning worksheets should be labeled as such.
+Field-reading notes and the Case 1 worksheet document the earlier exercises.
+Private captures and full command outputs remain in Git-ignored local directories.

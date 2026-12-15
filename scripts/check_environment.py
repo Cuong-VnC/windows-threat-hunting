@@ -1,4 +1,4 @@
-"""Verify installation only; do not read events, run detections, or start services."""
+"""Check installed dependencies, tools and sample files."""
 
 import importlib
 import importlib.metadata

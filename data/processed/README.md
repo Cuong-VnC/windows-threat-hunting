@@ -1,3 +1,3 @@
 # Processed data
 
-Reserved for generated datasets during the lab. Generated files are excluded from Git.
+Generated datasets stay local and are Git-ignored.
