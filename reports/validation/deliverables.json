@@ -1,11 +1,9 @@
 {
   "checked_on": "2026-12-15",
-  "video_duration_seconds": 180.0,
   "sigma_rules_validated": 5,
   "ruff": "passed",
   "alerts_schema": "passed",
   "artifacts": {
-    "demo/project1-walkthrough.mp4": "aed9cef38e79b3d741cb73aafc364a38394ecdd9f1413d05fa75108b69cb79b2",
     "screenshots/31-mvp-dashboard-alerts.jpg": "79dca5ab7ed55a8e47a79a0c65fd4e517f2e7bba4fe8689f27d7790787966ecc",
     "screenshots/32-mvp-dashboard-timeline.jpg": "d1bad0ff2cc6328e99ba23e1584fa48fc4eec97edc21e031c102a1fc5cc238ad",
     "screenshots/33-mvp-dashboard-evidence.jpg": "fe2697d214418c1fc27310f100cf51afaa55296ce232d66067b0db984bc7d045",

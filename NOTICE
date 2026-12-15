@@ -58,6 +58,6 @@ Original synthetic demonstrations
 ---------------------------------
 data/samples/demo-events.json is original inert synthetic data, not a copy of a
 public EVTX record. alerts.example.json is its actual generated example export.
-Screenshots 31-36 and the captioned MP4 show the local app with that synthetic input.
+Screenshots 31-36 show the local app with that synthetic input.
 Original contributions in these artifacts use the project GPL-3.0-only license;
 any visible third-party UI or marks remain with their respective owners.

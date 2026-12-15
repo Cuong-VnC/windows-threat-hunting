@@ -9,7 +9,6 @@ hashes and licenses are in config/assets.lock.json and NOTICE.
 
 Images 31–36 were captured from the local Streamlit app on 2026-12-13 using the
 synthetic `portfolio-demo` run. Later copy edits may differ from these screenshots.
-The video combines those captures with captions.
 
 Screenshots show the current viewport. Full counts, hashes and field values were
 also checked from source records and saved outputs. Images 24–30 include test

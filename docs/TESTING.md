@@ -51,12 +51,3 @@ Expect one event and zero alerts. A parse failure is not a negative result. One
 visible inventory task does not estimate false-positive rate for other environments,
 especially approved tools using hidden SYSTEM tasks. See the
 [rule catalog](RULE_CATALOG.md) for coverage gaps.
-
-## Rebuild the video
-
-```powershell
-.\.venv\Scripts\python.exe scripts/build_demo_video.py
-```
-
-FFmpeg must be on PATH. The 180-second captioned walkthrough uses saved screenshots
-from 2026-12-13 and synthetic data; it is not a continuous screen recording.

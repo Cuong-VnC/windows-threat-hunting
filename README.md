@@ -86,8 +86,7 @@ outside this project. See the [rule catalog](docs/RULE_CATALOG.md).
 
 - `src/wth/`: CLI, normalization, IOC extraction and exports; `app/`: dashboard.
 - `rules/mvp/`: the five detection rules used by the pipeline.
-- [Reports](reports/README.md), [screenshots](screenshots/README.md),
-  [three-minute demo](demo/project1-walkthrough.mp4).
+- [Reports](reports/README.md) and [screenshots](screenshots/README.md).
 - [Alert format](docs/ALERT_CONTRACT.md), [rule catalog](docs/RULE_CATALOG.md),
   [testing and reproduction](docs/TESTING.md).
 

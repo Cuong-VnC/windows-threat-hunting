@@ -24,7 +24,7 @@ XML and Python timeline preserve it.
 - `public-validation.json`: source hashes, UTC bounds, counts and evidence IDs.
 - `pytest.xml`: generated JUnit report with only the private hostname removed.
   Test outcomes and durations are unchanged; the original remains local.
-- `deliverables.json`: video duration and media hashes.
+- `deliverables.json`: screenshot hashes.
 
 Full run manifests and outputs are Git-ignored. GitHub CI passed on 2026-12-15. The
 private benign-control test skips on another machine unless its capture is present.
