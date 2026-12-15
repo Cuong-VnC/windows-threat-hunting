@@ -98,6 +98,7 @@ def main():
             }
         )
         forbidden |= relative.suffix.lower() in FORBIDDEN_SUFFIXES
+        forbidden |= name.startswith(("reports/runs/", "reports/validation/"))
         forbidden |= relative.name.startswith(".env") and relative.name != ".env.example"
         for prefix in ("data/raw/", "data/processed/", "reports/runs/", "tools/"):
             forbidden |= name.startswith(prefix) and name != prefix + "README.md"

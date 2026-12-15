@@ -9,8 +9,8 @@ After bootstrap, run from the repository root:
 ```
 
 The suite covers five rule positives, negative and near-miss controls, public EVTX,
-schema validation, evidence links, SQLite and the dashboard. The local results are
-in [reports/validation](../reports/validation/README.md). On GitHub, the private
+schema validation, evidence links, SQLite and the dashboard. Generated summaries and
+manifests stay local under `reports/runs/`. On GitHub, the private
 inventory-capture test skips because its input is not published.
 
 ## Regenerate mappings

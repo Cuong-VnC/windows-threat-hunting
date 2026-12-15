@@ -25,6 +25,7 @@ st.caption("Offline EVTX triage · Sigma detections · Evidence-linked UTC timel
 with st.sidebar:
     st.header("Investigation workspace")
     runs_root = ROOT / "reports/runs"
+    runs_root.mkdir(parents=True, exist_ok=True)
     runs = sorted(
         [p for p in runs_root.iterdir() if p.is_dir() and (p / "manifest.json").exists()],
         reverse=True,

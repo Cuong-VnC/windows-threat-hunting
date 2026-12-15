@@ -95,7 +95,8 @@ these checks. The same scoped filter is applied by `scripts/build_mappings.py`.
 | Final MVP rule with recorded-subject condition | 1 alert linked to `ev-49fbeeaf91857c684a98c27a` |
 
 The final pipeline records command exit codes in its manifest.
-See [validation results](validation/public-validation.json).
+Reproduce the case checks with `scripts/validate_portfolio.py`; outputs stay under
+the Git-ignored `reports/runs/` directory.
 
 The task sample is a negative control for this rule, not a generally benign dataset.
 These checks validate specific matches and exclusions; they do not measure accuracy

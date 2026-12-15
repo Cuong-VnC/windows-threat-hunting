@@ -56,7 +56,7 @@ this flag automatically. Input limits are 20 MiB in the dashboard and 100 MiB in
 
 ## Results
 
-Local verification on 2026-12-13:
+Local verification on 2026-12-15:
 
 | Scenario | Events | Alerts | Report |
 | --- | ---: | ---: | --- |
@@ -68,8 +68,8 @@ Local verification on 2026-12-13:
 
 The five public files contain **125 events and produce 6 alerts**. A separate,
 locally collected inventory task produced **1 event and 0 alerts**; its task was
-removed and audit state restored. All **48 local tests**, Ruff and five Sigma lint
-checks passed. See [test results](reports/validation/README.md).
+removed and audit state restored. All **49 local tests**, Ruff and five Sigma lint
+checks passed. See [testing and reproduction](docs/TESTING.md).
 
 ## Limits
 

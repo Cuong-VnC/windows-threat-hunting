@@ -17,7 +17,7 @@ CASES = [
 def main():
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     root = ROOT / "reports/runs" / ("validation-" + stamp)
-    root.mkdir()
+    root.mkdir(parents=True)
     summary = {"validated_at": stamp, "cases": [], "benign_control": None}
     for name, filename, event_count, alert_count in CASES:
         run = run_pipeline(ROOT / "data/raw/evtx-attack-samples" / filename, root / name)
@@ -66,7 +66,6 @@ def main():
             "identifiers": "Private host/account omitted",
         }
     write_json(root / "summary.json", summary)
-    write_json(ROOT / "reports/validation/public-validation.json", summary)
     print(root)
 
 

@@ -3,6 +3,9 @@
 **Assessment:** the task definition is suspicious; execution and authorization remain
 unresolved. The two records come from the pinned public EVTX-ATTACK-SAMPLES dataset.
 
+Source: `temp_scheduled_task_4698_4699.evtx`.
+SHA-256: `a7decf0fbabc340e37de7e7c39fddd5398a7106a4f6acded0ea1d2ffa6bf8b70`.
+
 | UTC | Event / Record | Observation |
 | --- | --- | --- |
 | 2019-03-19T00:02:04.3199452Z | 4698 / 566836 | Task `\CYAlyNSS` registered |
@@ -18,7 +21,7 @@ evidence are absent.
 
 The Case 2 rule returned one alert on 566836, linked to
 `ev-995eee66bde0009a0b782266`. The deletion does not match the creation rule.
-Hashes and bounds are in [public-validation.json](validation/public-validation.json).
+The source URL and revision are in [assets.lock.json](../config/assets.lock.json).
 
 Hayabusa 4.5.2 returned the same two Record IDs, with three rule rows across those
 events. Its ISO output truncates the seventh fractional digit; original XML and the

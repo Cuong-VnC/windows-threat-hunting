@@ -22,8 +22,8 @@ tools/*
 data/raw/*
 !data/raw/README.md
 data/processed/*
-reports/runs/*
-!reports/runs/README.md
+reports/runs/
+reports/validation/
 *.evtx
 
 # Editor / OS
