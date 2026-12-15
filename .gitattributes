@@ -13,7 +13,6 @@
 *.toml text eol=lf
 LICENSE text eol=lf
 NOTICE text eol=lf
-.editorconfig text eol=lf
 .gitattributes text eol=lf
 .gitignore text eol=lf
 # Preserve the upstream license text, including its trailing blank line.

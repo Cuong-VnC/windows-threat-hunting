@@ -23,7 +23,7 @@ flowchart LR
 
 Requires Windows x64, Python 3.11 and Git. Chainsaw 2.18.1 runs detections;
 Hayabusa 4.5.2 provides a second timeline view. Dependency versions, download URLs
-and asset hashes are pinned in `requirements.lock.txt` and `config/assets.lock.json`.
+and asset hashes are pinned in `requirements.txt` and `config/assets.lock.json`.
 
 ## Quick start
 
@@ -82,13 +82,39 @@ The app runs on loopback for one trusted analyst. It displays log content withou
 executing event commands or script blocks. Live monitoring and containment are
 outside this project. See the [rule catalog](docs/RULE_CATALOG.md).
 
-## Project files
+## Repository layout
 
-- `src/wth/`: CLI, normalization, IOC extraction and exports; `app/`: dashboard.
-- `rules/mvp/`: the five detection rules used by the pipeline.
+```text
+windows-threat-hunting/
+├── .github/workflows/verify.yml   # Windows CI
+├── .streamlit/config.toml        # Local dashboard settings
+├── app/dashboard.py              # Investigation interface
+├── config/                       # Asset hashes, mappings and alert schema
+├── data/samples/                 # Synthetic events and example alerts
+├── docs/                         # Alert format, rules, testing and source credits
+├── licenses/                     # Third-party license texts
+├── reports/                      # Three investigation reports and their index
+├── rules/mvp/                    # Five Sigma rules
+├── screenshots/                  # Fifteen selected images and their index
+├── scripts/                      # Setup, regeneration and verification
+├── src/wth/                      # CLI and analysis pipeline
+├── tests/                        # Unit, engine and dashboard tests
+├── data/raw/README.md            # Downloaded/private input stays local
+├── tools/README.md               # Downloaded binaries stay local
+├── .gitattributes                # Stable text endings and binary handling
+├── .gitignore                    # Excludes local data and generated files
+├── LICENSE
+├── NOTICE
+├── pyproject.toml                # Package, CLI, pytest and Ruff configuration
+└── requirements.txt              # Pinned environment
+```
+
 - [Reports](reports/README.md) and [screenshots](screenshots/README.md).
 - [Alert format](docs/ALERT_CONTRACT.md), [rule catalog](docs/RULE_CATALOG.md),
   [testing and reproduction](docs/TESTING.md).
+
+`pyproject.toml` defines the package and development tools. `requirements.txt` pins
+runtime, build and test dependencies for the verified Windows/Python 3.11 setup.
 
 Raw evidence, downloaded tools and run outputs stay local. Committed JSON examples
 use synthetic data. [GitHub CI](https://github.com/Cuong-VnC/windows-threat-hunting/actions/workflows/verify.yml)
