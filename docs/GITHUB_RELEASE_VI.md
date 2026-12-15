@@ -1,7 +1,9 @@
 # Đưa Project 1 lên GitHub
 
 Repo: `windows-threat-hunting`, nhánh `main`, phiên bản ứng dụng `0.2.0`.
-Bản local đã có code, tài liệu, giấy phép và cấu hình CI. Chưa thêm remote hoặc push.
+Repo đã được push ngày 2026-12-15: https://github.com/Cuong-VnC/windows-threat-hunting.
+Workflow Verify lab đã chạy thành công. Các bước dưới đây dùng để tham khảo khi
+tạo bản sao repo hoặc phát hành phiên bản tiếp theo.
 
 Mô tả đề xuất cho mục About:
 

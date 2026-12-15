@@ -1,5 +1,7 @@
 # Windows Threat Hunting & Incident Investigation
 
+[![Verify lab](https://github.com/Cuong-VnC/windows-threat-hunting/actions/workflows/verify.yml/badge.svg)](https://github.com/Cuong-VnC/windows-threat-hunting/actions/workflows/verify.yml)
+
 An offline Windows log investigation lab using Chainsaw, Sigma, Python and Streamlit.
 The MVP covers five scenarios with five detection rules, UTC timelines and
 JSON/CSV/SQLite exports. Designed for a SOC Analyst Intern portfolio.
@@ -90,7 +92,8 @@ outside this project. See the [rule catalog](docs/RULE_CATALOG.md).
   and [GitHub guide](docs/GITHUB_RELEASE_VI.md).
 
 Raw evidence, downloaded tools and run outputs stay local. Committed JSON examples
-use synthetic data. CI is configured but has not run on GitHub; no repo has been published.
+use synthetic data. [GitHub CI](https://github.com/Cuong-VnC/windows-threat-hunting/actions/workflows/verify.yml)
+checks each push. The private local-capture test skips on runners without that data.
 
 Original contributions use **GPL-3.0-only**. See [LICENSE](LICENSE), [NOTICE](NOTICE)
 and [third-party credits](docs/THIRD_PARTY.md) for scope and upstream terms.

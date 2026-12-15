@@ -27,7 +27,7 @@ XML and Python timeline preserve it.
 - `deliverables.json`: video duration and media hashes.
 - `github-readiness.md`: release preparation and review scope.
 
-Full run manifests and outputs are Git-ignored. GitHub CI has not run yet. The
+Full run manifests and outputs are Git-ignored. GitHub CI passed on 2026-12-15. The
 private benign-control test skips on another machine unless its capture is present.
 
 Controls cover missing rule conditions, four task-content mutations and XML layout.

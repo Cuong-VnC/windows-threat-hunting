@@ -16,6 +16,7 @@ Prepared on 2026-12-13; wording reviewed on 2026-12-15.
   `dist/`; the ZIP contains committed project files only.
 
 The release check covers selected text patterns, paths and file types, not every
-possible secret. Images and video are reviewed separately. No remote or public repo
-has been configured, and GitHub CI has not run. See the
+possible secret. Images and video are reviewed separately. The repository was published
+on 2026-12-15 and [Verify lab passed](https://github.com/Cuong-VnC/windows-threat-hunting/actions/runs/49504838689).
+See the
 [publication guide](../../docs/GITHUB_RELEASE_VI.md).

@@ -1,7 +1,8 @@
 # Project 1 checklist
 
 The five-rule MVP was verified locally on 2026-12-13. Documentation was revised on
-2026-12-15. GitHub publication is still pending.
+2026-12-15. The repository is published on
+[GitHub](https://github.com/Cuong-VnC/windows-threat-hunting), with a successful Verify lab run.
 
 | Requirement | Evidence |
 | --- | --- |

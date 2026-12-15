@@ -13,4 +13,5 @@ sample set does not measure production precision, recall or false-positive rate.
 Alerts require review; live monitoring and containment are outside this release.
 
 Original contributions use GPL-3.0-only. LICENSE, NOTICE and licenses/ retain the
-applicable terms and upstream credits. GitHub CI is configured but not yet run remotely.
+applicable terms and upstream credits. GitHub CI passed after the initial publication
+on 2026-12-15. These notes remain a draft for a future tagged release.
