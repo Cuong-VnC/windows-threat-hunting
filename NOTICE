@@ -9,8 +9,6 @@ or Microsoft is implied. Third-party rights and license terms are retained below
 Chainsaw-derived mappings
 ------------------------
 The following contain modified source mappings from WithSecure Chainsaw 2.18.1:
-  config/sigma-event-logs-case001.yml
-  config/sigma-event-logs-case002.yml
   config/mappings/evtx.yml
   config/mappings/json.yml
 Upstream: WithSecure Countercept and the Chainsaw contributors.

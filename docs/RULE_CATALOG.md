@@ -1,7 +1,6 @@
 # Detection rules
 
-The five MVP rules are in `rules/mvp/`. Earlier exercises in `rules/custom/` are
-kept as lab notes and do not count as extra detections.
+The five rules used by the pipeline are in `rules/mvp/`.
 
 | Case | Match conditions | ATT&CK context | Benign explanations and gaps |
 | --- | --- | --- | --- |

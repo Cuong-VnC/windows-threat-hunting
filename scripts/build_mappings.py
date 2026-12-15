@@ -1,4 +1,4 @@
-"""Build EVTX and JSON mappings from the corrected lab mapping."""
+"""Build EVTX and JSON mappings from the pinned Chainsaw source."""
 
 from pathlib import Path
 
@@ -9,9 +9,24 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     original = yaml.safe_load(
-        (ROOT / "config/sigma-event-logs-case002.yml").read_text(encoding="utf-8-sig")
+        (ROOT / "tools/chainsaw/mappings/sigma-event-logs-all.yml").read_text(encoding="utf-8-sig")
     )
+    for entry in original["extensions"]["preconditions"]:
+        if entry["for"].get("logsource.service") == "security":
+            entry["filter"] = [
+                {"Provider": "Microsoft-Windows-Security-Auditing"},
+                {"Provider": "Microsoft-Windows-Eventlog", "int(EventID)": 1102},
+            ]
     fields = original["groups"][0]["fields"]
+    task_index = next(i for i, field in enumerate(fields) if field["from"] == "TaskName")
+    fields.insert(
+        task_index + 1,
+        {
+            "from": "TaskContent",
+            "to": "Event.EventData.TaskContent",
+            "visible": False,
+        },
+    )
     additions = {
         "ClearSubjectSid": "Event.UserData.LogFileCleared.SubjectUserSid",
         "TaskContent": "Event.EventData.TaskContent",
@@ -45,7 +60,7 @@ def main():
     (target / "json.yml").write_text(
         header + yaml.safe_dump(json_mapping, sort_keys=False), encoding="utf-8"
     )
-    print("Wrote explicit EVTX/JSON MVP mappings; teaching mappings unchanged.")
+    print("Wrote EVTX and JSON mappings from the pinned Chainsaw source.")
 
 
 if __name__ == "__main__":

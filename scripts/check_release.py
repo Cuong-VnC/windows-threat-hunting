@@ -16,8 +16,10 @@ REQUIRED = (
     "licenses/EVTX-ATTACK-SAMPLES-GPL.txt",
     "config/chainsaw-LICENCE.txt",
     "README.md",
-    "docs/LICENSING.md",
-    "docs/GITHUB_RELEASE_VI.md",
+    "docs/ALERT_CONTRACT.md",
+    "docs/RULE_CATALOG.md",
+    "docs/TESTING.md",
+    "docs/THIRD_PARTY.md",
     ".github/workflows/verify.yml",
     "data/samples/alerts.example.json",
 )

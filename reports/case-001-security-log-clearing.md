@@ -85,20 +85,17 @@ Eventlog branch limited to Event ID 1102.
 An early edit changed the `security-mitigations` block by mistake. It produced a match,
 but removed an unrelated precondition. That block was restored, the intended Security
 block was corrected, and the clean run was repeated. Screenshots 09–12 document
-these checks; the [mapping guide](../docs/CHAINSAW_MAPPING_1102_VI.md) reproduces them.
+these checks. The same scoped filter is applied by `scripts/build_mappings.py`.
 
 | Control | Observed result |
 | --- | --- |
 | Upstream baseline with bundled mapping | 0 alerts |
 | Upstream baseline with corrected mapping | 1 alert on 452811; exit 0 |
 | Same rule on the two-event task sample | 0 alerts; valid `[]`; exit 0 |
-| Log-clear practice rule | Saved outputs: 1 alert on this sample, 0 on task sample |
 | Final MVP rule with recorded-subject condition | 1 alert linked to `ev-49fbeeaf91857c684a98c27a` |
 
-The practice rule is a learning exercise, not a sixth MVP detection. Screenshot 14
-shows its negative exit code and positive JSON fields; the positive exit code was
-not retained in that image. The final pipeline records command exit codes in its
-manifest. See [validation results](validation/public-validation.json).
+The final pipeline records command exit codes in its manifest.
+See [validation results](validation/public-validation.json).
 
 The task sample is a negative control for this rule, not a generally benign dataset.
 These checks validate specific matches and exclusions; they do not measure accuracy

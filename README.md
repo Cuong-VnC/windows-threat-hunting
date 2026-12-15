@@ -85,11 +85,11 @@ outside this project. See the [rule catalog](docs/RULE_CATALOG.md).
 ## Project files
 
 - `src/wth/`: CLI, normalization, IOC extraction and exports; `app/`: dashboard.
-- `rules/mvp/`: five detections; `rules/custom/`: earlier practice rules.
+- `rules/mvp/`: the five detection rules used by the pipeline.
 - [Reports](reports/README.md), [screenshots](screenshots/README.md),
-  [three-minute demo](demo/project1-walkthrough.mp4) and [demo guide](docs/DEMO.md).
-- [Alert schema](docs/ALERT_CONTRACT.md), [MVP checklist](docs/PROJECT1_PROGRESS.md)
-  and [GitHub guide](docs/GITHUB_RELEASE_VI.md).
+  [three-minute demo](demo/project1-walkthrough.mp4).
+- [Alert format](docs/ALERT_CONTRACT.md), [rule catalog](docs/RULE_CATALOG.md),
+  [testing and reproduction](docs/TESTING.md).
 
 Raw evidence, downloaded tools and run outputs stay local. Committed JSON examples
 use synthetic data. [GitHub CI](https://github.com/Cuong-VnC/windows-threat-hunting/actions/workflows/verify.yml)

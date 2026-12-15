@@ -20,7 +20,7 @@ Downloaded EVTX paths at the pinned dataset commit:
 The installer downloads EVTX and licenses from this dataset, not attack scripts.
 Raw files stay local; reports and screenshots retain the source attribution.
 Original project contributions use GPL-3.0-only. See [LICENSE](../LICENSE),
-[NOTICE](../NOTICE) and [license scope](LICENSING.md). Upstream GPL and DRL texts
+[NOTICE](../NOTICE) for license scope. Upstream GPL and DRL texts
 needed for the included adaptations/excerpts are retained in `licenses/` and
 `config/chainsaw-LICENCE.txt`; tools, full upstream rules and raw EVTX are not bundled.
 

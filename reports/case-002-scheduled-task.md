@@ -45,5 +45,5 @@ Obtain relevant 4624/4688/Sysmon 1, TaskScheduler Operational history, output-fi
 evidence and maintenance records. Approved inventory tooling may explain the task.
 The sample does not identify a particular tool or actor.
 
-See [field and test notes](case-002-scheduled-task-reading-notes.md),
+See [testing and reproduction](../docs/TESTING.md),
 [rule limits](../docs/RULE_CATALOG.md) and screenshots 15–30.
