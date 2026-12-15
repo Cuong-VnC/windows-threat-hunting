@@ -40,7 +40,7 @@ Public EVTX sample excerpts
 Source: https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
 Revision: 4ceed2f4706daf601c212a8f91c113dd85349a2c
 License: upstream GPL-3.0 text retained in licenses/EVTX-ATTACK-SAMPLES-GPL.txt.
-The case reports and screenshots 01-30 contain observations/excerpts from these
+The case reports and retained Event Viewer/Chainsaw screenshots contain excerpts from these
 public logs. Full source URLs and hashes are in config/assets.lock.json. The raw
 EVTX files are downloaded separately and are excluded from this release. No private
 local benign capture, actual host/account identity or process inventory is included.
@@ -58,6 +58,6 @@ Original synthetic demonstrations
 ---------------------------------
 data/samples/demo-events.json is original inert synthetic data, not a copy of a
 public EVTX record. alerts.example.json is its actual generated example export.
-Screenshots 31-36 show the local app with that synthetic input.
+The retained dashboard screenshots show the local app with that synthetic input.
 Original contributions in these artifacts use the project GPL-3.0-only license;
 any visible third-party UI or marks remain with their respective owners.

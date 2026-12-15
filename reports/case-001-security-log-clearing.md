@@ -32,8 +32,8 @@ Record IDs alone are not globally unique.
 | 23:35:08.7860165 | 5156 / 452812 | Allowed outbound UDP; svchost.exe PID 812; source port 546 to ff02::1:2 port 547 | C001-E002 / 07–08 |
 | 23:35:15.3654773 | 4663 / 452922 | Lsa registry-key query; LOCAL SERVICE; Logon ID 0x3e5; PID 1448 | C001-E003 / 05–06 |
 
-C001-Q001 records the zero-result search for 4624 (screenshot 03). Screenshot 04
-shows the unfiltered list; complete counts and time bounds came from the EVTX.
+C001-Q001 records the zero-result search for 4624. Complete counts and time bounds
+were checked from the EVTX.
 See the [image index](../screenshots/README.md) for filenames.
 
 ## Findings
@@ -84,8 +84,9 @@ Eventlog branch limited to Event ID 1102.
 
 An early edit changed the `security-mitigations` block by mistake. It produced a match,
 but removed an unrelated precondition. That block was restored, the intended Security
-block was corrected, and the clean run was repeated. Screenshots 09–12 document
-these checks. The same scoped filter is applied by `scripts/build_mappings.py`.
+block was corrected, and the clean run was repeated. Screenshots 09 and 11 show
+the baseline and corrected positive result. The same scoped filter is applied by
+`scripts/build_mappings.py`.
 
 | Control | Observed result |
 | --- | --- |

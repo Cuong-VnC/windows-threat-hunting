@@ -49,4 +49,4 @@ evidence and maintenance records. Approved inventory tooling may explain the tas
 The sample does not identify a particular tool or actor.
 
 See [testing and reproduction](../docs/TESTING.md),
-[rule limits](../docs/RULE_CATALOG.md) and screenshots 15–30.
+[rule limits](../docs/RULE_CATALOG.md) and the retained screenshots 16–18 and 23.
